@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urodziny Wiktorii 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Definicje ozdób: kwiatek i kotek -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="flower" viewBox="0 0 100 100">
+        <g fill="currentColor">
+          <ellipse cx="50" cy="24" rx="13" ry="21"/>
+          <ellipse cx="50" cy="24" rx="13" ry="21" transform="rotate(60 50 50)"/>
+          <ellipse cx="50" cy="24" rx="13" ry="21" transform="rotate(120 50 50)"/>
+          <ellipse cx="50" cy="24" rx="13" ry="21" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="24" rx="13" ry="21" transform="rotate(240 50 50)"/>
+          <ellipse cx="50" cy="24" rx="13" ry="21" transform="rotate(300 50 50)"/>
+        </g>
+        <circle cx="50" cy="50" r="12" fill="#ffd95a"/>
+        <circle cx="46" cy="46" r="3.5" fill="#fff3b0"/>
+      </symbol>
+
+      <symbol id="cat" viewBox="0 0 100 100">
+        <polygon points="18,50 20,10 46,32" fill="currentColor"/>
+        <polygon points="82,50 80,10 54,32" fill="currentColor"/>
+        <polygon points="24,40 25,20 39,32" fill="#ffb6c1"/>
+        <polygon points="76,40 75,20 61,32" fill="#ffb6c1"/>
+        <ellipse cx="50" cy="58" rx="36" ry="29" fill="currentColor"/>
+        <ellipse cx="38" cy="54" rx="4.5" ry="6" fill="#3a2a2f"/>
+        <ellipse cx="62" cy="54" rx="4.5" ry="6" fill="#3a2a2f"/>
+        <circle cx="39.5" cy="52" r="1.6" fill="#fff"/>
+        <circle cx="63.5" cy="52" r="1.6" fill="#fff"/>
+        <polygon points="46,63 54,63 50,68" fill="#ff8fa3"/>
+        <path d="M50 68 Q46 74 41 71 M50 68 Q54 74 59 71" stroke="#3a2a2f" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g stroke="#3a2a2f" stroke-width="1.6" stroke-linecap="round" opacity=".7">
+          <line x1="12" y1="62" x2="30" y2="65"/>
+          <line x1="12" y1="71" x2="30" y2="69"/>
+          <line x1="88" y1="62" x2="70" y2="65"/>
+          <line x1="88" y1="71" x2="70" y2="69"/>
+        </g>
+        <ellipse cx="30" cy="66" rx="5" ry="3" fill="#ff9aa9" opacity=".45"/>
+        <ellipse cx="70" cy="66" rx="5" ry="3" fill="#ff9aa9" opacity=".45"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Ruchome ozdoby w tle (generowane w script.js) -->
+  <div class="bg" id="bg" aria-hidden="true"></div>
+
+  <!-- Kotki wyglądające zza rogów -->
+  <svg class="peek peek-l" aria-hidden="true"><use href="#cat"/></svg>
+  <svg class="peek peek-r" aria-hidden="true"><use href="#cat"/></svg>
+
+  <main class="stage" id="stage">
+    <p class="kicker">🌸 niespodzianka 🌸</p>
+    <h1 class="title">Urodziny <span>Wiktorii</span></h1>
+    <p class="subtitle">Mam dla Ciebie coś specjalnego…</p>
+
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Otwórz kopertę">
+        <div class="env-back"></div>
+        <div class="env-letter">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">♥</div>
+      </div>
+    </div>
+
+    <p class="hint" id="hint">Kliknij kopertę, żeby ją otworzyć 💌</p>
+  </main>
+
+  <!-- List z życzeniami -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <article class="letter" id="letter">
+      <svg class="corner c1" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="corner c2" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="corner c3" aria-hidden="true"><use href="#cat"/></svg>
+
+      <h2>Droga Wiktorio,</h2>
+
+      <!-- ✏️ TUTAJ ZMIEŃ TREŚĆ ŻYCZEŃ -->
+      <p>
+        w dniu Twoich urodzin życzę Ci mnóstwa radości, uśmiechu
+        i wszystkiego, co sprawia, że serce robi się lekkie. 🌷
+      </p>
+      <p>
+        Niech każdy dzień będzie pełen kwiatów, miłych niespodzianek
+        i ludzi, którzy Cię kochają. Spełnienia marzeń, zdrowia
+        i spokoju – oraz tylu mruczących przytulasów, ile tylko zechcesz. 🐱
+      </p>
+      <p>
+        Dziękuję, że jesteś. Wszystkiego najlepszego! 🎂💖
+      </p>
+
+      <p class="sign">Ściskam mocno,<br><strong>— Twoje Imię —</strong></p>
+      <!-- ✏️ KONIEC -->
+
+      <button class="close" id="closeBtn" type="button">Zamknij list</button>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
