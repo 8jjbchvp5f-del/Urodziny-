@@ -15,34 +15,293 @@
   <div class="bg" aria-hidden="true">
     <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
   </div>
+  <div class="vignette" id="vignette" aria-hidden="true"></div>
   <div class="frame" aria-hidden="true"></div>
 
-  <!-- 1. Ekran startowy -->
+  <!-- 1. Ekran startowy: tort ze świeczkami, potem stół z kopertą i prezentem -->
   <main class="stage" id="stage">
-    <h1 class="title">
-      <span class="t1">Urodziny</span>
-      <span class="t2">Wiktorii</span>
+    <h1 class="title" aria-label="Urodziny Wiktorii">
+      <span class="t1" data-split>Urodziny</span>
+      <span class="t2" data-split>Wiktorii</span>
     </h1>
     <div class="divider" aria-hidden="true"><b></b></div>
 
-    <div class="envelope-wrap">
-      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Otwórz kopertę">
-        <div class="env-back"></div>
-        <div class="env-letter">
-          <span></span><span></span><span></span><span></span>
+    <div class="scene" id="scene">
+      <div class="warm" id="warm" aria-hidden="true"></div>
+
+      <!-- TORT -->
+      <div class="cake" id="cake">
+        <svg viewBox="0 0 320 320" role="img" aria-label="Tort ze świeczkami 2 i 3">
+          <defs>
+            <linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fad3df"/><stop offset="1" stop-color="#f1a3bb"/>
+            </linearGradient>
+            <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#fcebe6"/>
+            </linearGradient>
+            <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ecd9de"/>
+            </linearGradient>
+            <radialGradient id="gFlame" cx=".5" cy=".75" r=".7">
+              <stop offset="0" stop-color="#fff6c8"/><stop offset=".55" stop-color="#ffc861"/><stop offset="1" stop-color="#ff8f3c"/>
+            </radialGradient>
+            <radialGradient id="gGlow">
+              <stop offset="0" stop-color="#ffd48a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd48a" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="pearlW" width="22" height="14" patternUnits="userSpaceOnUse">
+              <circle cx="11" cy="7" r="4.8" fill="#fff"/><circle cx="9.6" cy="5.6" r="1.4" fill="#fff" opacity=".9"/>
+            </pattern>
+            <pattern id="pearlP" width="20" height="14" patternUnits="userSpaceOnUse">
+              <circle cx="10" cy="7" r="4.4" fill="#f6b3c7"/><circle cx="8.8" cy="5.8" r="1.3" fill="#fde3ea"/>
+            </pattern>
+            <!-- mały kwiatek -->
+            <symbol id="mf" viewBox="-10 -10 20 20">
+              <g fill="currentColor">
+                <ellipse cx="0" cy="-5.2" rx="3.7" ry="5.4"/>
+                <ellipse cx="0" cy="-5.2" rx="3.7" ry="5.4" transform="rotate(72)"/>
+                <ellipse cx="0" cy="-5.2" rx="3.7" ry="5.4" transform="rotate(144)"/>
+                <ellipse cx="0" cy="-5.2" rx="3.7" ry="5.4" transform="rotate(216)"/>
+                <ellipse cx="0" cy="-5.2" rx="3.7" ry="5.4" transform="rotate(288)"/>
+              </g>
+              <circle r="2.5" fill="#ffd95a"/>
+            </symbol>
+            <!-- iskierka -->
+            <symbol id="sp" viewBox="-10 -10 20 20">
+              <path d="M0 -10 Q1.4 -1.4 10 0 Q1.4 1.4 0 10 Q-1.4 1.4 -10 0 Q-1.4 -1.4 0 -10Z" fill="#e6bf78"/>
+            </symbol>
+          </defs>
+
+          <!-- talerz -->
+          <ellipse cx="160" cy="294" rx="140" ry="15" fill="#c98aa0" opacity=".18"/>
+          <ellipse cx="160" cy="287" rx="140" ry="16" fill="url(#gPlate)" stroke="#e3c9a8" stroke-width="1"/>
+          <ellipse cx="160" cy="284" rx="124" ry="10" fill="#fff" opacity=".7"/>
+
+          <!-- dolne piętro -->
+          <rect x="46" y="196" width="228" height="88" rx="11" fill="url(#gPink)"/>
+          <path d="M46 196 H274 V210 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 Z" fill="#fffdfa"/>
+          <rect x="46" y="268" width="228" height="14" fill="url(#pearlW)"/>
+
+          <!-- górne piętro -->
+          <rect x="80" y="133" width="160" height="68" rx="10" fill="url(#gCream)"/>
+          <ellipse cx="160" cy="133" rx="80" ry="9" fill="#fffdfa" stroke="#f3d8df" stroke-width="1"/>
+          <path d="M80 136 H240 V150 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 Z" fill="#f7bccd"/>
+          <rect x="80" y="186" width="160" height="14" fill="url(#pearlP)"/>
+
+          <!-- kwiatki na torcie -->
+          <g class="cake-flowers">
+            <ellipse cx="96" cy="132" rx="8" ry="3" fill="#a8cdaa" transform="rotate(-18 96 132)"/>
+            <ellipse cx="224" cy="132" rx="8" ry="3" fill="#a8cdaa" transform="rotate(18 224 132)"/>
+            <use href="#mf" x="86" y="120" width="20" height="20" style="color:#fff"/>
+            <use href="#mf" x="106" y="127" width="13" height="13" style="color:#f7a9c0"/>
+            <use href="#mf" x="214" y="120" width="20" height="20" style="color:#f7a9c0"/>
+            <use href="#mf" x="201" y="127" width="13" height="13" style="color:#fff"/>
+
+            <ellipse cx="60" cy="199" rx="9" ry="3.2" fill="#a8cdaa" transform="rotate(-25 60 199)"/>
+            <ellipse cx="82" cy="200" rx="9" ry="3.2" fill="#a8cdaa" transform="rotate(20 82 200)"/>
+            <use href="#mf" x="58" y="186" width="22" height="22" style="color:#f490ac"/>
+            <use href="#mf" x="46" y="190" width="14" height="14" style="color:#fff"/>
+
+            <ellipse cx="238" cy="199" rx="9" ry="3.2" fill="#a8cdaa" transform="rotate(-20 238 199)"/>
+            <ellipse cx="260" cy="199" rx="9" ry="3.2" fill="#a8cdaa" transform="rotate(25 260 199)"/>
+            <use href="#mf" x="238" y="186" width="22" height="22" style="color:#fff"/>
+            <use href="#mf" x="258" y="190" width="14" height="14" style="color:#f490ac"/>
+          </g>
+
+          <!-- świeczka 2 -->
+          <g class="candle" id="c2">
+            <g transform="translate(110 67)">
+              <path d="M8 20 C8 -2 42 -2 42 20 C42 34 20 46 8 60 L44 60" fill="none" stroke="#f4b5c8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 20 C8 -2 42 -2 42 20 C42 34 20 46 8 60 L44 60" fill="none" stroke="#fffaf8" stroke-width="12" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="5 11" opacity=".85"/>
+              <path d="M8 20 C8 -2 42 -2 42 20 C42 34 20 46 8 60 L44 60" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".5" transform="translate(-2 -2)"/>
+              <line x1="25" y1="-1" x2="25" y2="-7" stroke="#6b4a55" stroke-width="2" stroke-linecap="round"/>
+              <g transform="translate(25 -8)">
+                <path class="smoke" d="M0 0 C-7 -12 7 -22 0 -34 C-6 -44 6 -52 0 -62" fill="none" stroke="#bfa9b2" stroke-width="2.6" stroke-linecap="round"/>
+                <g class="flame">
+                  <g class="flame-in">
+                    <circle cy="-12" r="30" fill="url(#gGlow)"/>
+                    <path d="M0 -27 C10 -13 11 -2 0 6 C-11 -2 -10 -13 0 -27Z" fill="url(#gFlame)"/>
+                    <path d="M0 -13 C5 -6 5 -1 0 3 C-5 -1 -5 -6 0 -13Z" fill="#fffbe0"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <rect class="hit" x="100" y="22" width="68" height="112" fill="transparent" pointer-events="all"/>
+          </g>
+
+          <!-- świeczka 3 -->
+          <g class="candle" id="c3">
+            <g transform="translate(166 65.5)">
+              <path d="M10 10 C14 -2 40 -2 40 16 C40 28 28 32 20 32 C32 32 44 36 44 48 C44 66 12 68 6 54" fill="none" stroke="#f4b5c8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 10 C14 -2 40 -2 40 16 C40 28 28 32 20 32 C32 32 44 36 44 48 C44 66 12 68 6 54" fill="none" stroke="#fffaf8" stroke-width="12" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="5 11" opacity=".85"/>
+              <path d="M10 10 C14 -2 40 -2 40 16 C40 28 28 32 20 32 C32 32 44 36 44 48 C44 66 12 68 6 54" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".5" transform="translate(-2 -2)"/>
+              <line x1="26.5" y1="0" x2="26.5" y2="-6" stroke="#6b4a55" stroke-width="2" stroke-linecap="round"/>
+              <g transform="translate(26.5 -7)">
+                <path class="smoke" d="M0 0 C-7 -12 7 -22 0 -34 C-6 -44 6 -52 0 -62" fill="none" stroke="#bfa9b2" stroke-width="2.6" stroke-linecap="round"/>
+                <g class="flame">
+                  <g class="flame-in f2">
+                    <circle cy="-12" r="30" fill="url(#gGlow)"/>
+                    <path d="M0 -27 C10 -13 11 -2 0 6 C-11 -2 -10 -13 0 -27Z" fill="url(#gFlame)"/>
+                    <path d="M0 -13 C5 -6 5 -1 0 3 C-5 -1 -5 -6 0 -13Z" fill="#fffbe0"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <rect class="hit" x="160" y="22" width="68" height="112" fill="transparent" pointer-events="all"/>
+          </g>
+
+          <!-- iskierki -->
+          <use class="spark s1" href="#sp" x="52" y="96" width="16" height="16"/>
+          <use class="spark s2" href="#sp" x="256" y="78" width="20" height="20"/>
+          <use class="spark s3" href="#sp" x="232" y="150" width="12" height="12"/>
+          <use class="spark s4" href="#sp" x="74" y="150" width="11" height="11"/>
+        </svg>
+      </div>
+
+      <!-- STÓŁ: bukiecik, koperta, prezent i kotek -->
+      <div class="table" id="table">
+        <div class="tbl-surface"></div>
+
+        <!-- bukiecik -->
+        <div class="t-item t-bouq">
+          <svg viewBox="0 0 120 160" aria-hidden="true">
+            <defs>
+              <symbol id="rose" viewBox="-15 -15 30 30">
+                <circle r="14" fill="currentColor"/>
+                <circle r="10.5" fill="#fff" opacity=".2"/>
+                <circle r="7" fill="currentColor"/>
+                <circle r="3.4" fill="#fff" opacity=".22"/>
+                <path d="M-6 -1 a6 6 0 0 1 12 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M-9 4 a9 9 0 0 0 18 0" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="1.4" stroke-linecap="round"/>
+              </symbol>
+            </defs>
+            <g class="bq-top">
+              <g stroke="#8fb597" stroke-width="2.2" fill="none" stroke-linecap="round">
+                <path d="M60 114 C58 90 40 74 33 52"/>
+                <path d="M60 114 C58 84 54 56 52 32"/>
+                <path d="M60 114 C62 84 72 52 76 30"/>
+                <path d="M60 114 C64 90 82 76 90 54"/>
+                <path d="M60 114 C60 96 61 76 62 58"/>
+                <path d="M60 114 C52 100 30 96 22 84" stroke-width="1.4"/>
+                <path d="M60 114 C70 100 92 96 100 82" stroke-width="1.4"/>
+              </g>
+              <ellipse cx="42" cy="92" rx="10" ry="4" fill="#9dc4a4" transform="rotate(-35 42 92)"/>
+              <ellipse cx="80" cy="94" rx="10" ry="4" fill="#9dc4a4" transform="rotate(35 80 94)"/>
+              <ellipse cx="50" cy="104" rx="9" ry="3.6" fill="#86b290" transform="rotate(-60 50 104)"/>
+              <ellipse cx="71" cy="104" rx="9" ry="3.6" fill="#86b290" transform="rotate(60 71 104)"/>
+              <g fill="#fff"><circle cx="22" cy="84" r="3"/><circle cx="17" cy="80" r="2.2"/><circle cx="27" cy="79" r="2"/>
+                <circle cx="100" cy="82" r="3"/><circle cx="105" cy="78" r="2.2"/><circle cx="95" cy="77" r="2"/></g>
+              <use href="#rose" x="19" y="38" width="28" height="28" style="color:#f4a3bb"/>
+              <use href="#rose" x="38" y="16" width="30" height="30" style="color:#fff4ee"/>
+              <use href="#rose" x="62" y="14" width="28" height="28" style="color:#ffcdb9"/>
+              <use href="#rose" x="76" y="40" width="28" height="28" style="color:#f8c2d1"/>
+              <use href="#rose" x="46" y="43" width="32" height="32" style="color:#ee86a5"/>
+            </g>
+            <!-- wazonik -->
+            <path d="M41 108 Q38 150 49 153 H71 Q82 150 79 108 Z" fill="#fffaf6" stroke="#e3c9a8" stroke-width="1.2"/>
+            <path d="M40.3 122 H79.7" stroke="#d3ad78" stroke-width="2"/>
+            <path d="M48 112 Q46 134 51 148" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8" fill="none"/>
+          </svg>
         </div>
-        <div class="env-front"></div>
-        <div class="env-flap"></div>
-        <div class="env-seal">♥</div>
+
+        <!-- koperta -->
+        <div class="t-item t-env">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Otwórz kopertę z życzeniami">
+            <div class="env-back"></div>
+            <div class="env-letter">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal">♥</div>
+          </div>
+        </div>
+
+        <!-- prezent + kotek -->
+        <div class="t-item t-gift">
+          <div class="giftwrap" id="giftWrap">
+
+            <svg class="cat" id="cat" viewBox="0 0 100 84" role="button" aria-label="Kotek">
+              <g class="cat-ear-l"><polygon points="12,42 13,4 43,24" fill="#f1d7bd"/><polygon points="18,36 19,14 34,25" fill="#f6b3c4"/></g>
+              <polygon points="88,42 87,4 57,24" fill="#f1d7bd"/><polygon points="82,36 81,14 66,25" fill="#f6b3c4"/>
+              <ellipse cx="50" cy="52" rx="39" ry="30" fill="#f1d7bd"/>
+              <g fill="#e2bd98"><path d="M44 24 q2 7 -1 10 q4 -1 7 -10 z" opacity=".7"/><path d="M56 24 q-2 7 1 10 q-4 -1 -7 -10 z" opacity=".7"/></g>
+              <g class="cat-eyes">
+                <ellipse cx="35" cy="50" rx="4.6" ry="6" fill="#3a2a2f"/>
+                <ellipse cx="65" cy="50" rx="4.6" ry="6" fill="#3a2a2f"/>
+                <circle cx="36.6" cy="48" r="1.7" fill="#fff"/><circle cx="66.6" cy="48" r="1.7" fill="#fff"/>
+              </g>
+              <polygon points="46,61 54,61 50,66" fill="#f08fa6"/>
+              <path d="M50 66 Q46 72 41 69 M50 66 Q54 72 59 69" stroke="#3a2a2f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <g stroke="#3a2a2f" stroke-width="1.3" stroke-linecap="round" opacity=".5">
+                <line x1="8" y1="60" x2="26" y2="63"/><line x1="8" y1="68" x2="26" y2="67"/>
+                <line x1="92" y1="60" x2="74" y2="63"/><line x1="92" y1="68" x2="74" y2="67"/>
+              </g>
+              <ellipse cx="25" cy="63" rx="5" ry="3" fill="#f6a3b6" opacity=".4"/><ellipse cx="75" cy="63" rx="5" ry="3" fill="#f6a3b6" opacity=".4"/>
+            </svg>
+
+            <svg class="giftsvg" id="giftBox" viewBox="0 0 120 130" role="button" tabindex="0" aria-label="Prezent">
+              <defs>
+                <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8bdce"/><stop offset="1" stop-color="#ea8aa8"/></linearGradient>
+                <linearGradient id="gLidG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd2de"/><stop offset="1" stop-color="#f3a6bd"/></linearGradient>
+                <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d19b"/><stop offset=".5" stop-color="#c79a63"/><stop offset="1" stop-color="#ead39e"/></linearGradient>
+                <radialGradient id="gInner"><stop offset="0" stop-color="#fff3d2" stop-opacity=".95"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+              </defs>
+
+              <ellipse class="gglow" cx="60" cy="48" rx="62" ry="40" fill="url(#gInner)" opacity="0"/>
+
+              <!-- bilet w środku -->
+              <g id="gTicket">
+                <rect x="33" y="30" width="54" height="50" rx="4" fill="#fffdf8" stroke="#e6c9d3"/>
+                <rect x="40" y="38" width="40" height="3" rx="1.5" fill="#c79a63"/>
+                <rect x="40" y="46" width="28" height="2.4" rx="1.2" fill="#f0cfda"/>
+                <rect x="40" y="52" width="34" height="2.4" rx="1.2" fill="#f0cfda"/>
+                <rect x="40" y="64" width="40" height="8" rx="1" fill="#5a3a46" opacity=".75"/>
+              </g>
+
+              <rect x="10" y="54" width="100" height="68" rx="5" fill="url(#gBox)"/>
+              <rect x="52" y="54" width="16" height="68" fill="url(#gGold)"/>
+              <rect x="10" y="54" width="100" height="6" fill="#000" opacity=".06"/>
+
+              <g id="gLid">
+                <rect x="3" y="36" width="114" height="24" rx="5" fill="url(#gLidG)"/>
+                <rect x="52" y="36" width="16" height="24" fill="url(#gGold)"/>
+                <g id="gBow">
+                  <path d="M60 36 C44 14 24 22 36 36 C42 42 54 39 60 36Z" fill="url(#gGold)"/>
+                  <path d="M60 36 C76 14 96 22 84 36 C78 42 66 39 60 36Z" fill="url(#gGold)"/>
+                  <path d="M57 38 L46 56 L54 53 L56 60 Z" fill="#c79a63"/>
+                  <path d="M63 38 L74 56 L66 53 L64 60 Z" fill="#c79a63"/>
+                  <circle cx="60" cy="36" r="6" fill="#d7b27e"/>
+                  <circle cx="58.5" cy="34.5" r="2" fill="#fff" opacity=".6"/>
+                </g>
+              </g>
+
+              <!-- kłódka -->
+              <g id="gLock">
+                <path d="M54 92 v-6 a6 6 0 0 1 12 0 v6" fill="none" stroke="#b98a5e" stroke-width="3" stroke-linecap="round"/>
+                <rect x="50" y="91" width="20" height="16" rx="3.5" fill="#c79a63"/>
+                <circle cx="60" cy="98" r="2.4" fill="#6b4a2c"/><rect x="59" y="99" width="2" height="5" fill="#6b4a2c"/>
+              </g>
+            </svg>
+
+            <svg class="gs g1" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sp" x="-10" y="-10" width="20" height="20"/></svg>
+            <svg class="gs g2" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sp" x="-10" y="-10" width="20" height="20"/></svg>
+            <svg class="gs g3" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sp" x="-10" y="-10" width="20" height="20"/></svg>
+          </div>
+        </div>
       </div>
     </div>
+
+    <button class="blow" id="blowBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zM19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+      <span id="blowLabel">Zdmuchnij świeczki</span>
+    </button>
   </main>
 
   <!-- 2. List z życzeniami -->
   <div class="overlay" id="overlay" aria-hidden="true">
     <article class="letter" id="letter">
 
-      <h2>Droga Wiktorio,</h2>
+      <h2>Kochana Wiktorio,</h2>
 
       <!-- ✏️ TUTAJ ZMIEŃ TREŚĆ ŻYCZEŃ -->
       <p>
@@ -58,10 +317,10 @@
         Dziękuję, że jesteś. Wszystkiego najlepszego!
       </p>
 
-      <p class="sign">Ściskam mocno,<br><strong>— Twoje Imię —</strong></p>
+      <p class="sign">Ściskam mocno,<br><strong>Dominik</strong></p>
       <!-- ✏️ KONIEC -->
 
-      <button class="btn" id="nextBtn" type="button">Jeszcze jedna niespodzianka&nbsp;&rarr;</button>
+      <button class="btn" id="closeBtn" type="button">Zamknij list</button>
     </article>
   </div>
 
@@ -213,6 +472,8 @@
 
     </section>
   </div>
+
+  <div class="glow" id="glow" aria-hidden="true"></div>
 
   <script src="script.js"></script>
 </body>
