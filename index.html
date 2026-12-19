@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urodziny Wiktorii</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: linear-gradient(145deg,#190e20,#40213b,#211327);
+  font-family: 'Cormorant Garamond', serif;
+  overflow: hidden;
+  position: relative;
+}
+
+h1 {
+  color: #f5c9dc;
+  font-size: clamp(42px, 10vw, 58px);
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 65px;
+  text-shadow: 0 3px 20px #f5c9dc33;
+}
+
+.envelope {
+  position: relative;
+  width: 220px;
+  height: 145px;
+  background: #e9a9c3;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 15px 40px #0006;
+  transition: transform .3s;
+}
+
+.envelope:hover { transform: translateY(-6px); }
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #f4c4d7;
+  clip-path: polygon(0 0,100% 0,50% 65%);
+  transform-origin: top;
+  transition: transform .7s;
+  z-index: 3;
+}
+
+.front {
+  position: absolute;
+  inset: 0;
+  background: #e9a9c3;
+  clip-path: polygon(0 100%,50% 40%,100% 100%);
+  z-index: 2;
+}
+
+.heart {
+  position: absolute;
+  top: 56px;
+  left: 91px;
+  font-size: 36px;
+  color: #9d4269;
+  z-index: 4;
+  transition: opacity .3s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .heart { opacity: 0; }
+
+/* Kwiatowe dekoracje */
+
+.flower {
+  position: absolute;
+  color: #e7abc6;
+  opacity: .65;
+  font-size: 32px;
+  font-family: serif;
+}
+
+.f1 { top: 12%; left: 12%; }
+.f2 { top: 22%; right: 13%; font-size: 24px; }
+.f3 { bottom: 17%; left: 17%; font-size: 25px; }
+.f4 { bottom: 12%; right: 15%; font-size: 34px; }
+
+/* Kotki */
+
+.cat {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  opacity: .75;
+}
+
+.cat1 { bottom: 23%; left: 12%; }
+.cat2 { top: 24%; right: 12%; width: 52px; }
+
+.cat svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #e9b4cc;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media(max-height: 650px) {
+  h1 { margin-bottom: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Urodziny Wiktorii</h1>
+
+<div class="envelope" onclick="this.classList.toggle('open')">
+  <div class="flap"></div>
+  <div class="front"></div>
+  <div class="heart">♥</div>
+</div>
+
+<div class="flower f1">✿</div>
+<div class="flower f2">❀</div>
+<div class="flower f3">✾</div>
+<div class="flower f4">❀</div>
+
+<!-- Dekoracyjne kotki -->
+<div class="cat cat1">
+<svg viewBox="0 0 70 70">
+  <path d="M15 30 L13 10 L28 21 Q35 17 42 21 L57 10 L55 32 Q64 48 50 57 Q35 65 20 57 Q6 47 15 30Z"/>
+  <path d="M25 39 Q27 42 30 39 M40 39 Q43 42 45 39 M32 49 Q35 52 38 49"/>
+  <path d="M22 46 L7 43 M22 50 L8 52 M48 46 L63 43 M48 50 L62 52"/>
+</svg>
+</div>
+
+<div class="cat cat2">
+<svg viewBox="0 0 70 70">
+  <path d="M15 30 L13 10 L28 21 Q35 17 42 21 L57 10 L55 32 Q64 48 50 57 Q35 65 20 57 Q6 47 15 30Z"/>
+  <path d="M25 39 Q27 42 30 39 M40 39 Q43 42 45 39 M32 49 Q35 52 38 49"/>
+</svg>
+</div>
+
+</body>
+</html>
