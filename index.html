@@ -3,67 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Urodziny Wiktorii 🎂</title>
+  <title>Urodziny Wiktorii</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&display=swap&subset=latin-ext" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Definicje ozdób: kwiatek i kotek -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="flower" viewBox="0 0 100 100">
-        <g fill="currentColor">
-          <ellipse cx="50" cy="24" rx="13" ry="21"/>
-          <ellipse cx="50" cy="24" rx="13" ry="21" transform="rotate(60 50 50)"/>
-          <ellipse cx="50" cy="24" rx="13" ry="21" transform="rotate(120 50 50)"/>
-          <ellipse cx="50" cy="24" rx="13" ry="21" transform="rotate(180 50 50)"/>
-          <ellipse cx="50" cy="24" rx="13" ry="21" transform="rotate(240 50 50)"/>
-          <ellipse cx="50" cy="24" rx="13" ry="21" transform="rotate(300 50 50)"/>
-        </g>
-        <circle cx="50" cy="50" r="12" fill="#ffd95a"/>
-        <circle cx="46" cy="46" r="3.5" fill="#fff3b0"/>
-      </symbol>
+  <!-- Tło -->
+  <div class="bg" aria-hidden="true">
+    <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+  </div>
+  <div class="frame" aria-hidden="true"></div>
 
-      <symbol id="cat" viewBox="0 0 100 100">
-        <polygon points="18,50 20,10 46,32" fill="currentColor"/>
-        <polygon points="82,50 80,10 54,32" fill="currentColor"/>
-        <polygon points="24,40 25,20 39,32" fill="#ffb6c1"/>
-        <polygon points="76,40 75,20 61,32" fill="#ffb6c1"/>
-        <ellipse cx="50" cy="58" rx="36" ry="29" fill="currentColor"/>
-        <ellipse cx="38" cy="54" rx="4.5" ry="6" fill="#3a2a2f"/>
-        <ellipse cx="62" cy="54" rx="4.5" ry="6" fill="#3a2a2f"/>
-        <circle cx="39.5" cy="52" r="1.6" fill="#fff"/>
-        <circle cx="63.5" cy="52" r="1.6" fill="#fff"/>
-        <polygon points="46,63 54,63 50,68" fill="#ff8fa3"/>
-        <path d="M50 68 Q46 74 41 71 M50 68 Q54 74 59 71" stroke="#3a2a2f" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <g stroke="#3a2a2f" stroke-width="1.6" stroke-linecap="round" opacity=".7">
-          <line x1="12" y1="62" x2="30" y2="65"/>
-          <line x1="12" y1="71" x2="30" y2="69"/>
-          <line x1="88" y1="62" x2="70" y2="65"/>
-          <line x1="88" y1="71" x2="70" y2="69"/>
-        </g>
-        <ellipse cx="30" cy="66" rx="5" ry="3" fill="#ff9aa9" opacity=".45"/>
-        <ellipse cx="70" cy="66" rx="5" ry="3" fill="#ff9aa9" opacity=".45"/>
-      </symbol>
-    </defs>
-  </svg>
-
-  <!-- Ruchome ozdoby w tle (generowane w script.js) -->
-  <div class="bg" id="bg" aria-hidden="true"></div>
-
-  <!-- Kotki wyglądające zza rogów -->
-  <svg class="peek peek-l" aria-hidden="true"><use href="#cat"/></svg>
-  <svg class="peek peek-r" aria-hidden="true"><use href="#cat"/></svg>
-
+  <!-- 1. Ekran startowy -->
   <main class="stage" id="stage">
-    <p class="kicker">🌸 niespodzianka 🌸</p>
-    <h1 class="title">Urodziny <span>Wiktorii</span></h1>
-    <p class="subtitle">Mam dla Ciebie coś specjalnego…</p>
+    <h1 class="title">
+      <span class="t1">Urodziny</span>
+      <span class="t2">Wiktorii</span>
+    </h1>
+    <div class="divider" aria-hidden="true"><b></b></div>
 
-    <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope-wrap">
       <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Otwórz kopertę">
         <div class="env-back"></div>
         <div class="env-letter">
@@ -74,38 +36,182 @@
         <div class="env-seal">♥</div>
       </div>
     </div>
-
-    <p class="hint" id="hint">Kliknij kopertę, żeby ją otworzyć 💌</p>
   </main>
 
-  <!-- List z życzeniami -->
+  <!-- 2. List z życzeniami -->
   <div class="overlay" id="overlay" aria-hidden="true">
     <article class="letter" id="letter">
-      <svg class="corner c1" aria-hidden="true"><use href="#flower"/></svg>
-      <svg class="corner c2" aria-hidden="true"><use href="#flower"/></svg>
-      <svg class="corner c3" aria-hidden="true"><use href="#cat"/></svg>
 
       <h2>Droga Wiktorio,</h2>
 
       <!-- ✏️ TUTAJ ZMIEŃ TREŚĆ ŻYCZEŃ -->
       <p>
         w dniu Twoich urodzin życzę Ci mnóstwa radości, uśmiechu
-        i wszystkiego, co sprawia, że serce robi się lekkie. 🌷
+        i wszystkiego, co sprawia, że serce robi się lekkie.
       </p>
       <p>
-        Niech każdy dzień będzie pełen kwiatów, miłych niespodzianek
+        Niech każdy dzień będzie pełen miłych niespodzianek
         i ludzi, którzy Cię kochają. Spełnienia marzeń, zdrowia
-        i spokoju – oraz tylu mruczących przytulasów, ile tylko zechcesz. 🐱
+        i spokoju.
       </p>
       <p>
-        Dziękuję, że jesteś. Wszystkiego najlepszego! 🎂💖
+        Dziękuję, że jesteś. Wszystkiego najlepszego!
       </p>
 
       <p class="sign">Ściskam mocno,<br><strong>— Twoje Imię —</strong></p>
       <!-- ✏️ KONIEC -->
 
-      <button class="close" id="closeBtn" type="button">Zamknij list</button>
+      <button class="btn" id="nextBtn" type="button">Jeszcze jedna niespodzianka&nbsp;&rarr;</button>
     </article>
+  </div>
+
+  <!-- 3. Prezent: bilet + plan wyjazdu -->
+  <div class="gift" id="gift" aria-hidden="true">
+
+    <!-- Bilet -->
+    <section class="screen ticket-screen">
+      <div class="ticket" id="ticket">
+        <div class="tk-main">
+          <div class="tk-head">
+            <span>Weekend Pass</span>
+            <span>14 – 17 stycznia 2027</span>
+          </div>
+
+          <div class="tk-route">
+            <div class="city">
+              <small>Z</small>
+              <b>BER</b>
+              <em>Berlin</em>
+            </div>
+            <svg class="plane" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 16v-2l-8-5V3.5C13 2.67 12.33 2 11.5 2S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+            <div class="city">
+              <small>DO</small>
+              <b>BUD</b>
+              <em>Budapeszt</em>
+            </div>
+          </div>
+
+          <div class="tk-grid">
+            <div><small>Pasażer</small><strong>Wiktoria</strong></div>
+            <div><small>Wylot</small><strong>15 stycznia, 07:50</strong></div>
+            <div><small>Hotel</small><strong>Hilton Budapest</strong></div>
+            <div><small>Powrót</small><strong>17 stycznia</strong></div>
+          </div>
+        </div>
+
+        <div class="tk-stub" id="stub" role="button" tabindex="0" aria-label="Oderwij odcinek biletu">
+          <div class="barcode" aria-hidden="true"></div>
+          <small>Stuknij, aby oderwać odcinek</small>
+        </div>
+      </div>
+
+      <button class="btn" id="planBtn" type="button">Zobacz plan wyjazdu</button>
+    </section>
+
+    <!-- Prezentacja wyjazdu -->
+    <section class="trip" id="trip">
+
+      <header class="trip-hero reveal">
+        <p class="eyebrow">Weekend w</p>
+        <h2>Budapeszt</h2>
+        <p class="dates">14 – 17 stycznia 2027</p>
+        <div class="divider" aria-hidden="true"><b></b></div>
+      </header>
+
+      <!-- Hotel -->
+      <article class="card hotel reveal">
+        <p class="label">Gdzie śpimy</p>
+        <h3>Hilton Budapest</h3>
+        <p>Mieszkamy w samym sercu Dzielnicy Zamkowej, kilka kroków od Baszty Rybackiej i Kościoła Macieja.</p>
+        <p class="note">Noc przed lotem (14–15 stycznia) spędzamy w hotelu przy lotnisku w Berlinie, bo wylot jest o 07:50.</p>
+      </article>
+
+      <!-- Co nas czeka -->
+      <h3 class="section-title reveal">Co nas czeka</h3>
+      <div class="activities">
+
+        <article class="card act reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0M3 20c3-3 6 3 9 0s6 3 9 0"/></svg>
+          <h4>Termy</h4>
+          <p>Gorąca woda pod gołym niebem i para unosząca się w zimowym powietrzu.</p>
+        </article>
+
+        <article class="card act reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+          <h4>Lodowisko</h4>
+          <p>Jazda na łyżwach w Parku Miejskim, tuż obok bajkowego zamku Vajdahunyad.</p>
+        </article>
+
+        <article class="card act reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3zM12 3v9M12 4l6 7h-6"/></svg>
+          <h4>Rejs po Dunaju</h4>
+          <p>Wieczorny rejs wzdłuż rozświetlonego Parlamentu, mostów i Wzgórza Zamkowego.</p>
+        </article>
+
+        <article class="card act reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-8M18 20v-8M10 20v-8M14 20v-8M3 12h18L12 4 3 12z"/></svg>
+          <h4>Zwiedzanie</h4>
+          <p>Parlament, Most Łańcuchowy, Baszta Rybacka i spacer wąskimi uliczkami Zamku.</p>
+        </article>
+
+        <article class="card act reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg>
+          <h4>Jedzenie</h4>
+          <p>Gulasz, lángos i kürtőskalács oraz kolacje w klimatycznych restauracjach.</p>
+        </article>
+
+      </div>
+
+      <!-- Plan dnia -->
+      <h3 class="section-title reveal">Plan wyjazdu</h3>
+      <div class="timeline">
+
+        <div class="day reveal">
+          <div class="day-head"><b>Czwartek</b><span>14 stycznia</span></div>
+          <ul>
+            <li><time>Wieczór</time>Dojazd do hotelu przy lotnisku w Berlinie</li>
+            <li><time>Noc</time>Wczesne spanie, rano czeka nas lot</li>
+          </ul>
+        </div>
+
+        <div class="day reveal">
+          <div class="day-head"><b>Piątek</b><span>15 stycznia</span></div>
+          <ul>
+            <li><time>07:50</time>Wylot z Berlina do Budapesztu</li>
+            <li><time>Przedpołudnie</time>Hilton, zostawiamy bagaże, spacer po Dzielnicy Zamkowej</li>
+            <li><time>Południe</time>Baszta Rybacka i Kościół Macieja</li>
+            <li><time>Wieczór</time>Kolacja i rejs po Dunaju</li>
+          </ul>
+        </div>
+
+        <div class="day reveal">
+          <div class="day-head"><b>Sobota</b><span>16 stycznia</span></div>
+          <ul>
+            <li><time>Rano</time>Lodowisko w Parku Miejskim</li>
+            <li><time>Popołudnie</time>Termy i długi relaks w ciepłej wodzie</li>
+            <li><time>Wieczór</time>Uroczysta kolacja, na którą wybierzemy się razem</li>
+          </ul>
+        </div>
+
+        <div class="day reveal">
+          <div class="day-head"><b>Niedziela</b><span>17 stycznia</span></div>
+          <ul>
+            <li><time>Rano</time>Śniadanie i spacer nad Dunajem, Parlament i Most Łańcuchowy</li>
+            <li><time>Południe</time>Hala Targowa i kürtőskalács na drogę</li>
+            <li><time>Po południu</time>Powrót do domu</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <footer class="trip-end reveal">
+        <div class="divider" aria-hidden="true"><b></b></div>
+        <p>Wszystkiego najlepszego, Wiktorio</p>
+      </footer>
+
+    </section>
   </div>
 
   <script src="script.js"></script>
