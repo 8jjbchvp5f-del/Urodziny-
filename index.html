@@ -1,174 +1,506 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8e9ec">
-<title>Wiktoria — wszystkiego najlepszego!</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--rose:#c77b91;--rose-dark:#9f536d;--pink:#f3dce3;--blush:#faeef0;--cream:#fffaf5;--ink:#51434a;--muted:#907d83;--gold:#c5a16b;--line:#ead8dc;--shadow:0 22px 60px #8c52621c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #c77b91;outline-offset:4px}
-.screen{min-height:100svh;display:none;position:relative;overflow:hidden;padding:34px 20px 60px}.screen.active{display:flex;align-items:center;justify-content:center;animation:fade .75s ease both}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.script{font-family:"Cormorant Garamond",serif;font-weight:500}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:.68rem;color:var(--rose-dark);font-weight:700}.subtle{color:var(--muted);line-height:1.7}.btn{border:0;border-radius:999px;padding:14px 24px;background:var(--rose);color:white;box-shadow:0 8px 22px #c77b9138;transition:.25s}.btn:hover{transform:translateY(-2px);background:var(--rose-dark)}.btn.secondary{background:#fff;color:var(--rose-dark);border:1px solid var(--line);box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.card{background:#fffdfb;border:1px solid #f0e1e4;border-radius:28px;box-shadow:var(--shadow)}.ornament{position:absolute;color:#d7adba;opacity:.45;font-family:"Cormorant Garamond";font-size:3rem;pointer-events:none}.corner-a{top:24px;left:28px}.corner-b{right:28px;bottom:24px}
-#intro{background:radial-gradient(circle at 50% 28%,#fff 0,#f9e9ed 48%,#f2dce3 100%);text-align:center}.intro-inner{width:min(760px,100%);position:relative;z-index:1}.intro-inner h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:.92;color:#a85f78;margin:18px 0 10px}.intro-inner .lead{font-size:1rem;color:#92747f}.cake-stage{height:310px;display:flex;align-items:end;justify-content:center;position:relative;margin:10px auto 4px;max-width:520px}.cake{position:relative;width:260px;height:180px}.cake-top{position:absolute;top:34px;left:0;width:260px;height:58px;background:#fff4e9;border-radius:50%;border:5px solid #e8c8cb;z-index:3;box-shadow:inset 0 -8px #f4d9dc}.cake-layer{position:absolute;left:8px;top:63px;width:244px;height:105px;border-radius:0 0 24px 24px;background:linear-gradient(90deg,#d88da2,#f3c6cd 48%,#d88da2);border-bottom:8px solid #bd738a;box-shadow:0 14px 22px #8e53632c}.icing{position:absolute;z-index:4;top:79px;left:20px;width:220px;height:24px;border-radius:0 0 50% 50%;background:#fff7f0}.icing:after{content:"";position:absolute;left:25px;top:9px;width:13px;height:27px;background:#fff7f0;border-radius:0 0 10px 10px;box-shadow:48px 0 #fff7f0,103px -3px #fff7f0,154px 0 #fff7f0}.candle-row{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);display:flex;gap:5px;align-items:end}.candle{width:9px;height:49px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(135deg,#fff 0 5px,#d88da2 5px 9px);position:relative}.flame{position:absolute;width:12px;height:19px;left:-1px;top:-19px;background:radial-gradient(ellipse at 50% 70%,#fff8c8 0 20%,#f7bd62 42%,#ed8a68 72%,transparent 74%);border-radius:50% 50% 45% 45%;filter:drop-shadow(0 0 7px #f6b85e);animation:flicker .65s infinite alternate}.candle.out .flame{display:none}@keyframes flicker{to{transform:rotate(5deg) scale(.88);opacity:.8}}
-.cake-number{position:absolute;z-index:7;top:104px;left:0;right:0;text-align:center;font-family:"Cormorant Garamond";font-size:2rem;color:#fff8f3;text-shadow:0 2px 5px #a65f76}
-.mic-panel{max-width:480px;margin:0 auto}.mic-status{font-size:.85rem;min-height:25px;color:var(--rose-dark);margin:10px}.hint{font-size:.8rem;color:#987f87;margin-top:12px}
-.scene-wrap{width:min(1040px,100%);position:relative;z-index:1}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:clamp(2.3rem,6vw,4rem);color:#a85f78;line-height:1;margin:10px 0}.table-scene{background:linear-gradient(145deg,#fff9f5,#f7e6e9);padding:clamp(22px,4vw,44px);border-radius:34px;border:1px solid #eedce0;box-shadow:var(--shadow)}.objects{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.object{min-height:190px;border:1px solid #efdee2;background:#fffdfb;border-radius:23px;padding:18px 12px;text-align:center;color:var(--ink);transition:.25s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.object:hover{transform:translateY(-5px);box-shadow:0 15px 30px #9c64721a}.object .art{font-size:3rem;line-height:1.2}.object strong{font-family:"Cormorant Garamond";font-size:1.5rem;color:#a85f78}.object small{color:var(--muted);line-height:1.4}.object.locked{opacity:.48;cursor:not-allowed}.cat-svg{width:100px;height:90px}.table-note{text-align:center;color:var(--muted);font-size:.85rem;margin:20px 0 0}
-.overlay{position:fixed;inset:0;background:#44323bb8;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex;animation:fade .3s}.modal{width:min(650px,100%);max-height:90svh;overflow:auto;background:var(--cream);border-radius:28px;padding:clamp(22px,5vw,42px);position:relative;box-shadow:0 30px 90px #2c182c55}.close{position:absolute;right:18px;top:15px;border:0;background:#f4e5e9;color:var(--rose-dark);border-radius:50%;width:36px;height:36px;font-size:1.2rem}.letter-paper{background:#fffefa;border:1px solid #ead9c9;padding:28px 24px;margin:18px 0;box-shadow:0 8px 24px #765c3410;min-height:210px;line-height:1.9}.letter-paper h3{font-family:"Cormorant Garamond";font-size:2rem;color:#a85f78;margin:0 0 12px}.letter-placeholder{color:#9a858a;font-style:italic}
-.gift-box{font-size:5rem;text-align:center;animation:bob 2s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-8px)}}.ticket{background:#fff;border:1px solid #e9d8dd;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 130px;margin:20px 0;box-shadow:0 12px 28px #8d53621a}.ticket-main{padding:25px}.ticket-side{background:linear-gradient(160deg,#d88da2,#b96d87);color:#fff;padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-left:2px dashed #fff8}.ticket-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.18em;opacity:.8}.ticket-route{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0}.airport{font-family:"Cormorant Garamond";font-size:2.2rem;color:#a85f78}.route-line{flex:1;border-top:1px dashed #cdaab5;position:relative}.route-line:after{content:"✈";position:absolute;top:-14px;left:45%;background:white;padding:0 5px;color:var(--rose)}.ticket-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.ticket-meta span{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}.ticket-meta b{font-size:.9rem}.ticket-side .big{font-size:1.8rem;font-family:"Cormorant Garamond";margin:10px 0}
-#journey{background:linear-gradient(180deg,#fbf0f1,#fffaf5)}.journey-wrap{width:min(1100px,100%);position:relative;z-index:1}.trip-hero{border-radius:30px;overflow:hidden;min-height:230px;background:linear-gradient(90deg,#4e3447a8,#4e34471c),url('https://images.unsplash.com/photo-1549877452-9c387954fbc2?auto=format&fit=crop&w=1800&q=85') center 48%/cover;display:flex;align-items:end;padding:28px;color:white;margin-bottom:24px}.trip-hero h2{font-size:clamp(2.7rem,7vw,4.8rem);line-height:.9;margin:8px 0}.trip-hero p{margin:0;opacity:.9}.stay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.stay{padding:20px;border-radius:22px;background:#fff;border:1px solid var(--line);display:flex;gap:15px;align-items:center}.stay .icon{font-size:2.3rem}.stay h3{font-family:"Cormorant Garamond";font-size:1.55rem;color:#a85f78;margin:0}.stay p{font-size:.82rem;color:var(--muted);margin:5px 0 0;line-height:1.5}.activity-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 28px}.activity{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;text-align:center}.activity .icon{font-size:1.8rem}.activity b{display:block;font-family:"Cormorant Garamond";font-size:1.25rem;color:#a85f78;margin-top:5px}.day-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.day{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;text-align:left;cursor:pointer;transition:.25s;color:var(--ink)}.day:hover,.day.open{box-shadow:var(--shadow);transform:translateY(-3px)}.day-top{display:flex;justify-content:space-between;align-items:center}.day h3{font-family:"Cormorant Garamond";font-size:1.8rem;color:#a85f78;margin:0}.day .date{font-size:.75rem;color:var(--muted)}.day .day-items{display:none;padding:15px 0 0;margin-top:14px;border-top:1px solid var(--line);line-height:1.9;font-size:.9rem}.day.open .day-items{display:block}.day-items div{display:flex;gap:10px}.day-items span{color:var(--rose);font-weight:700}.finale{text-align:center;padding:55px 20px 30px}.finale h2{font-size:clamp(3rem,9vw,6rem);color:#a85f78;line-height:.9;margin:12px 0}.finale .heart{font-size:2rem;color:#c77b91;animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.2)}}
-.confetti{position:fixed;top:-20px;width:8px;height:13px;z-index:50;pointer-events:none;animation:fall 3.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
-@media(max-width:700px){.objects{grid-template-columns:repeat(2,1fr)}.object{min-height:160px}.stay-grid{grid-template-columns:1fr}.activity-grid{grid-template-columns:repeat(2,1fr)}.day-grid{grid-template-columns:1fr}.ticket{grid-template-columns:1fr 95px}.ticket-main{padding:18px}.airport{font-size:1.8rem}.cake-stage{transform:scale(.88);transform-origin:bottom center;margin-top:-5px}.screen{padding:25px 15px 45px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urodziny Wiktorii</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<section class="screen active" id="intro">
-  <span class="ornament corner-a">✿</span><span class="ornament corner-b">♡</span>
-  <div class="intro-inner">
-    <div class="eyebrow">mała niespodzianka dla Ciebie</div>
-    <h1 class="script">Wiktoria</h1>
-    <p class="lead">Dziś jest Twój dzień. Zanim zaczniemy, pomyśl życzenie…</p>
-    <div class="cake-stage" aria-label="Tort z 23 świeczkami">
-      <div class="cake">
-        <div class="candle-row" id="candles"></div>
-        <div class="cake-top"></div><div class="cake-layer"></div><div class="icing"></div>
-        <div class="cake-number">23</div>
+
+  <!-- Tło -->
+  <div class="bg" aria-hidden="true">
+    <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+  </div>
+  <div class="vignette" id="vignette" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true"></div>
+
+  <!-- 1. Ekran startowy: tort ze świeczkami, potem stół z kopertą i prezentem -->
+  <main class="stage" id="stage">
+    <h1 class="title" aria-label="Urodziny Wiktorii">
+      <span class="t1" data-split>Urodziny</span>
+      <span class="t2" data-split>Wiktorii</span>
+    </h1>
+    <div class="divider" aria-hidden="true"><b></b></div>
+
+    <div class="scene" id="scene">
+      <div class="warm" id="warm" aria-hidden="true"></div>
+
+      <!-- TORT -->
+      <div class="cake" id="cake">
+        <svg viewBox="0 0 320 320" role="img" aria-label="Tort ze świeczkami 2 i 3">
+          <defs>
+            <linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fad3df"/><stop offset="1" stop-color="#f1a3bb"/>
+            </linearGradient>
+            <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#fcebe6"/>
+            </linearGradient>
+            <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ecd9de"/>
+            </linearGradient>
+            <radialGradient id="gFlame" cx=".5" cy=".75" r=".7">
+              <stop offset="0" stop-color="#fff6c8"/><stop offset=".55" stop-color="#ffc861"/><stop offset="1" stop-color="#ff8f3c"/>
+            </radialGradient>
+            <radialGradient id="gGlow">
+              <stop offset="0" stop-color="#ffd48a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd48a" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="pearlW" width="22" height="14" patternUnits="userSpaceOnUse">
+              <circle cx="11" cy="7" r="4.8" fill="#fff"/><circle cx="9.6" cy="5.6" r="1.4" fill="#fff" opacity=".9"/>
+            </pattern>
+            <pattern id="pearlP" width="20" height="14" patternUnits="userSpaceOnUse">
+              <circle cx="10" cy="7" r="4.4" fill="#f6b3c7"/><circle cx="8.8" cy="5.8" r="1.3" fill="#fde3ea"/>
+            </pattern>
+            <!-- mały kwiatek -->
+            <symbol id="mf" viewBox="-10 -10 20 20">
+              <g fill="currentColor">
+                <ellipse cx="0" cy="-5.2" rx="3.7" ry="5.4"/>
+                <ellipse cx="0" cy="-5.2" rx="3.7" ry="5.4" transform="rotate(72)"/>
+                <ellipse cx="0" cy="-5.2" rx="3.7" ry="5.4" transform="rotate(144)"/>
+                <ellipse cx="0" cy="-5.2" rx="3.7" ry="5.4" transform="rotate(216)"/>
+                <ellipse cx="0" cy="-5.2" rx="3.7" ry="5.4" transform="rotate(288)"/>
+              </g>
+              <circle r="2.5" fill="#ffd95a"/>
+            </symbol>
+            <!-- iskierka -->
+            <symbol id="sp" viewBox="-10 -10 20 20">
+              <path d="M0 -10 Q1.4 -1.4 10 0 Q1.4 1.4 0 10 Q-1.4 1.4 -10 0 Q-1.4 -1.4 0 -10Z" fill="#e6bf78"/>
+            </symbol>
+          </defs>
+
+          <!-- talerz -->
+          <ellipse cx="160" cy="294" rx="140" ry="15" fill="#c98aa0" opacity=".18"/>
+          <ellipse cx="160" cy="287" rx="140" ry="16" fill="url(#gPlate)" stroke="#e3c9a8" stroke-width="1"/>
+          <ellipse cx="160" cy="284" rx="124" ry="10" fill="#fff" opacity=".7"/>
+
+          <!-- dolne piętro -->
+          <rect x="46" y="196" width="228" height="88" rx="11" fill="url(#gPink)"/>
+          <path d="M46 196 H274 V210 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 q-11.4 24 -22.8 0 Z" fill="#fffdfa"/>
+          <rect x="46" y="268" width="228" height="14" fill="url(#pearlW)"/>
+
+          <!-- górne piętro -->
+          <rect x="80" y="133" width="160" height="68" rx="10" fill="url(#gCream)"/>
+          <ellipse cx="160" cy="133" rx="80" ry="9" fill="#fffdfa" stroke="#f3d8df" stroke-width="1"/>
+          <path d="M80 136 H240 V150 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 q-10 22 -20 0 Z" fill="#f7bccd"/>
+          <rect x="80" y="186" width="160" height="14" fill="url(#pearlP)"/>
+
+          <!-- kwiatki na torcie -->
+          <g class="cake-flowers">
+            <ellipse cx="96" cy="132" rx="8" ry="3" fill="#a8cdaa" transform="rotate(-18 96 132)"/>
+            <ellipse cx="224" cy="132" rx="8" ry="3" fill="#a8cdaa" transform="rotate(18 224 132)"/>
+            <use href="#mf" x="86" y="120" width="20" height="20" style="color:#fff"/>
+            <use href="#mf" x="106" y="127" width="13" height="13" style="color:#f7a9c0"/>
+            <use href="#mf" x="214" y="120" width="20" height="20" style="color:#f7a9c0"/>
+            <use href="#mf" x="201" y="127" width="13" height="13" style="color:#fff"/>
+
+            <ellipse cx="60" cy="199" rx="9" ry="3.2" fill="#a8cdaa" transform="rotate(-25 60 199)"/>
+            <ellipse cx="82" cy="200" rx="9" ry="3.2" fill="#a8cdaa" transform="rotate(20 82 200)"/>
+            <use href="#mf" x="58" y="186" width="22" height="22" style="color:#f490ac"/>
+            <use href="#mf" x="46" y="190" width="14" height="14" style="color:#fff"/>
+
+            <ellipse cx="238" cy="199" rx="9" ry="3.2" fill="#a8cdaa" transform="rotate(-20 238 199)"/>
+            <ellipse cx="260" cy="199" rx="9" ry="3.2" fill="#a8cdaa" transform="rotate(25 260 199)"/>
+            <use href="#mf" x="238" y="186" width="22" height="22" style="color:#fff"/>
+            <use href="#mf" x="258" y="190" width="14" height="14" style="color:#f490ac"/>
+          </g>
+
+          <!-- świeczka 2 -->
+          <g class="candle" id="c2">
+            <g transform="translate(110 67)">
+              <path d="M8 20 C8 -2 42 -2 42 20 C42 34 20 46 8 60 L44 60" fill="none" stroke="#f4b5c8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 20 C8 -2 42 -2 42 20 C42 34 20 46 8 60 L44 60" fill="none" stroke="#fffaf8" stroke-width="12" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="5 11" opacity=".85"/>
+              <path d="M8 20 C8 -2 42 -2 42 20 C42 34 20 46 8 60 L44 60" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".5" transform="translate(-2 -2)"/>
+              <line x1="25" y1="-1" x2="25" y2="-7" stroke="#6b4a55" stroke-width="2" stroke-linecap="round"/>
+              <g transform="translate(25 -8)">
+                <path class="smoke" d="M0 0 C-7 -12 7 -22 0 -34 C-6 -44 6 -52 0 -62" fill="none" stroke="#bfa9b2" stroke-width="2.6" stroke-linecap="round"/>
+                <g class="flame">
+                  <g class="flame-in">
+                    <circle cy="-12" r="30" fill="url(#gGlow)"/>
+                    <path d="M0 -27 C10 -13 11 -2 0 6 C-11 -2 -10 -13 0 -27Z" fill="url(#gFlame)"/>
+                    <path d="M0 -13 C5 -6 5 -1 0 3 C-5 -1 -5 -6 0 -13Z" fill="#fffbe0"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- świeczka 3 -->
+          <g class="candle" id="c3">
+            <g transform="translate(166 65.5)">
+              <path d="M10 10 C14 -2 40 -2 40 16 C40 28 28 32 20 32 C32 32 44 36 44 48 C44 66 12 68 6 54" fill="none" stroke="#f4b5c8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 10 C14 -2 40 -2 40 16 C40 28 28 32 20 32 C32 32 44 36 44 48 C44 66 12 68 6 54" fill="none" stroke="#fffaf8" stroke-width="12" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="5 11" opacity=".85"/>
+              <path d="M10 10 C14 -2 40 -2 40 16 C40 28 28 32 20 32 C32 32 44 36 44 48 C44 66 12 68 6 54" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".5" transform="translate(-2 -2)"/>
+              <line x1="26.5" y1="0" x2="26.5" y2="-6" stroke="#6b4a55" stroke-width="2" stroke-linecap="round"/>
+              <g transform="translate(26.5 -7)">
+                <path class="smoke" d="M0 0 C-7 -12 7 -22 0 -34 C-6 -44 6 -52 0 -62" fill="none" stroke="#bfa9b2" stroke-width="2.6" stroke-linecap="round"/>
+                <g class="flame">
+                  <g class="flame-in f2">
+                    <circle cy="-12" r="30" fill="url(#gGlow)"/>
+                    <path d="M0 -27 C10 -13 11 -2 0 6 C-11 -2 -10 -13 0 -27Z" fill="url(#gFlame)"/>
+                    <path d="M0 -13 C5 -6 5 -1 0 3 C-5 -1 -5 -6 0 -13Z" fill="#fffbe0"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- iskierki -->
+          <use class="spark s1" href="#sp" x="52" y="96" width="16" height="16"/>
+          <use class="spark s2" href="#sp" x="256" y="78" width="20" height="20"/>
+          <use class="spark s3" href="#sp" x="232" y="150" width="12" height="12"/>
+          <use class="spark s4" href="#sp" x="74" y="150" width="11" height="11"/>
+        </svg>
+      </div>
+
+      <!-- STÓŁ: bukiecik, koperta, prezent i kotek -->
+      <div class="table" id="table">
+        <div class="tbl-surface"></div>
+
+        <!-- bukiecik -->
+        <div class="t-item t-bouq">
+          <svg viewBox="0 0 120 160" aria-hidden="true">
+            <defs>
+              <symbol id="rose" viewBox="-15 -15 30 30">
+                <circle r="14" fill="currentColor"/>
+                <circle r="10.5" fill="#fff" opacity=".2"/>
+                <circle r="7" fill="currentColor"/>
+                <circle r="3.4" fill="#fff" opacity=".22"/>
+                <path d="M-6 -1 a6 6 0 0 1 12 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M-9 4 a9 9 0 0 0 18 0" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="1.4" stroke-linecap="round"/>
+              </symbol>
+            </defs>
+            <g class="bq-top">
+              <g stroke="#8fb597" stroke-width="2.2" fill="none" stroke-linecap="round">
+                <path d="M60 114 C58 90 40 74 33 52"/>
+                <path d="M60 114 C58 84 54 56 52 32"/>
+                <path d="M60 114 C62 84 72 52 76 30"/>
+                <path d="M60 114 C64 90 82 76 90 54"/>
+                <path d="M60 114 C60 96 61 76 62 58"/>
+                <path d="M60 114 C52 100 30 96 22 84" stroke-width="1.4"/>
+                <path d="M60 114 C70 100 92 96 100 82" stroke-width="1.4"/>
+              </g>
+              <ellipse cx="42" cy="92" rx="10" ry="4" fill="#9dc4a4" transform="rotate(-35 42 92)"/>
+              <ellipse cx="80" cy="94" rx="10" ry="4" fill="#9dc4a4" transform="rotate(35 80 94)"/>
+              <ellipse cx="50" cy="104" rx="9" ry="3.6" fill="#86b290" transform="rotate(-60 50 104)"/>
+              <ellipse cx="71" cy="104" rx="9" ry="3.6" fill="#86b290" transform="rotate(60 71 104)"/>
+              <g fill="#fff"><circle cx="22" cy="84" r="3"/><circle cx="17" cy="80" r="2.2"/><circle cx="27" cy="79" r="2"/>
+                <circle cx="100" cy="82" r="3"/><circle cx="105" cy="78" r="2.2"/><circle cx="95" cy="77" r="2"/></g>
+              <use href="#rose" x="19" y="38" width="28" height="28" style="color:#f4a3bb"/>
+              <use href="#rose" x="38" y="16" width="30" height="30" style="color:#fff4ee"/>
+              <use href="#rose" x="62" y="14" width="28" height="28" style="color:#ffcdb9"/>
+              <use href="#rose" x="76" y="40" width="28" height="28" style="color:#f8c2d1"/>
+              <use href="#rose" x="46" y="43" width="32" height="32" style="color:#d3bff0"/>
+            </g>
+            <!-- wazonik -->
+            <path d="M41 108 Q38 150 49 153 H71 Q82 150 79 108 Z" fill="#fffaf6" stroke="#e3c9a8" stroke-width="1.2"/>
+            <path d="M40.3 122 H79.7" stroke="#d3ad78" stroke-width="2"/>
+            <path d="M48 112 Q46 134 51 148" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8" fill="none"/>
+          </svg>
+        </div>
+
+        <!-- koperta -->
+        <div class="t-item t-env">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Otwórz kopertę z życzeniami">
+            <div class="env-back"></div>
+            <div class="env-letter">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal">♥</div>
+          </div>
+        </div>
+
+        <!-- prezent + kotek -->
+        <div class="t-item t-gift">
+          <div class="giftwrap" id="giftWrap">
+
+            <svg class="cat" id="cat" viewBox="0 0 100 84" role="button" aria-label="Kotek">
+              <defs><clipPath id="catHead"><ellipse cx="50" cy="52" rx="39" ry="30"/></clipPath></defs>
+              <g class="cat-ear-l"><polygon points="12,42 13,4 43,24" fill="#a3a3b0"/><polygon points="18,36 19,14 34,25" fill="#f6b3c4"/></g>
+              <polygon points="88,42 87,4 57,24" fill="#e8a05a"/><polygon points="82,36 81,14 66,25" fill="#f6b3c4"/>
+              <ellipse cx="50" cy="52" rx="39" ry="30" fill="#fdf8f1"/>
+              <g clip-path="url(#catHead)">
+                <ellipse cx="25" cy="34" rx="22" ry="17" fill="#a3a3b0"/>
+                <ellipse cx="76" cy="38" rx="24" ry="24" fill="#e8a05a"/>
+                <ellipse cx="50" cy="26" rx="6" ry="9" fill="#e8a05a" opacity=".9"/>
+              </g>
+              <g class="cat-eyes">
+                <ellipse cx="35" cy="50" rx="4.6" ry="6" fill="#3a2a2f"/>
+                <ellipse cx="65" cy="50" rx="4.6" ry="6" fill="#3a2a2f"/>
+                <circle cx="36.6" cy="48" r="1.7" fill="#fff"/><circle cx="66.6" cy="48" r="1.7" fill="#fff"/>
+              </g>
+              <polygon points="46,61 54,61 50,66" fill="#f08fa6"/>
+              <path d="M50 66 Q46 72 41 69 M50 66 Q54 72 59 69" stroke="#3a2a2f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <g stroke="#3a2a2f" stroke-width="1.3" stroke-linecap="round" opacity=".45">
+                <line x1="8" y1="60" x2="26" y2="63"/><line x1="8" y1="68" x2="26" y2="67"/>
+                <line x1="92" y1="60" x2="74" y2="63"/><line x1="92" y1="68" x2="74" y2="67"/>
+              </g>
+              <ellipse cx="25" cy="63" rx="5" ry="3" fill="#f6a3b6" opacity=".4"/><ellipse cx="75" cy="63" rx="5" ry="3" fill="#f6a3b6" opacity=".4"/>
+            </svg>
+
+            <svg class="giftsvg" id="giftBox" viewBox="0 0 120 130" role="button" tabindex="0" aria-label="Prezent">
+              <defs>
+                <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8bdce"/><stop offset="1" stop-color="#ea8aa8"/></linearGradient>
+                <linearGradient id="gLidG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd2de"/><stop offset="1" stop-color="#f3a6bd"/></linearGradient>
+                <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d19b"/><stop offset=".5" stop-color="#c79a63"/><stop offset="1" stop-color="#ead39e"/></linearGradient>
+                <radialGradient id="gInner"><stop offset="0" stop-color="#fff3d2" stop-opacity=".95"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+              </defs>
+
+              <ellipse class="gglow" cx="60" cy="48" rx="62" ry="40" fill="url(#gInner)" opacity="0"/>
+
+              <!-- bilet w środku -->
+              <g id="gTicket">
+                <rect x="33" y="30" width="54" height="50" rx="4" fill="#fffdf8" stroke="#e6c9d3"/>
+                <rect x="40" y="38" width="40" height="3" rx="1.5" fill="#c79a63"/>
+                <rect x="40" y="46" width="28" height="2.4" rx="1.2" fill="#f0cfda"/>
+                <rect x="40" y="52" width="34" height="2.4" rx="1.2" fill="#f0cfda"/>
+                <rect x="40" y="64" width="40" height="8" rx="1" fill="#5a3a46" opacity=".75"/>
+              </g>
+
+              <rect x="10" y="54" width="100" height="68" rx="5" fill="url(#gBox)"/>
+              <rect x="52" y="54" width="16" height="68" fill="url(#gGold)"/>
+              <rect x="10" y="54" width="100" height="6" fill="#000" opacity=".06"/>
+
+              <g id="gLid">
+                <rect x="3" y="36" width="114" height="24" rx="5" fill="url(#gLidG)"/>
+                <rect x="52" y="36" width="16" height="24" fill="url(#gGold)"/>
+                <g id="gBow">
+                  <path d="M60 36 C44 14 24 22 36 36 C42 42 54 39 60 36Z" fill="url(#gGold)"/>
+                  <path d="M60 36 C76 14 96 22 84 36 C78 42 66 39 60 36Z" fill="url(#gGold)"/>
+                  <path d="M57 38 L46 56 L54 53 L56 60 Z" fill="#c79a63"/>
+                  <path d="M63 38 L74 56 L66 53 L64 60 Z" fill="#c79a63"/>
+                  <circle cx="60" cy="36" r="6" fill="#d7b27e"/>
+                  <circle cx="58.5" cy="34.5" r="2" fill="#fff" opacity=".6"/>
+                </g>
+              </g>
+
+              <!-- kłódka -->
+              <g id="gLock">
+                <path d="M54 92 v-6 a6 6 0 0 1 12 0 v6" fill="none" stroke="#b98a5e" stroke-width="3" stroke-linecap="round"/>
+                <rect x="50" y="91" width="20" height="16" rx="3.5" fill="#c79a63"/>
+                <circle cx="60" cy="98" r="2.4" fill="#6b4a2c"/><rect x="59" y="99" width="2" height="5" fill="#6b4a2c"/>
+              </g>
+            </svg>
+
+            <svg class="gs g1" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sp" x="-10" y="-10" width="20" height="20"/></svg>
+            <svg class="gs g2" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sp" x="-10" y="-10" width="20" height="20"/></svg>
+            <svg class="gs g3" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sp" x="-10" y="-10" width="20" height="20"/></svg>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="mic-panel">
-      <p class="script" style="font-size:1.8rem;color:#a85f78;margin:0">Pomyśl życzenie i zdmuchnij świeczki</p>
-      <button class="btn" id="micButton">Włącz mikrofon</button>
-      <div class="mic-status" id="micStatus" aria-live="polite">Świeczki zgasną, gdy wykryję dmuchnięcie.</div>
-      <div class="hint">Mikrofon jest używany tylko na tej stronie, aby wykryć dmuchnięcie. Nie nagrywamy ani nie wysyłamy dźwięku.</div>
-    </div>
-  </div>
-</section>
 
-<section class="screen" id="table">
- <div class="scene-wrap">
-  <div class="section-head"><div class="eyebrow">pierwsza niespodzianka</div><h2 class="script">Coś specjalnego czeka na Ciebie</h2><p class="subtle">Rozejrzyj się po stole. Każdy drobiazg skrywa małą część tej historii.</p></div>
-  <div class="table-scene">
-   <div class="objects">
-    <button class="object" id="flowers"><div class="art">💐</div><strong>Bukiet kwiatów</strong><small>Mały bukiet na wielki dzień</small></button>
-    <button class="object" id="cat"><svg class="cat-svg" viewBox="0 0 120 100" role="img" aria-label="Rudo-biało-szary kotek"><path d="M20 40 16 9 43 27 Q60 18 78 27 L104 9 99 47 Q111 74 88 88 Q60 103 32 87 Q9 72 20 40Z" fill="#f5eee8" stroke="#8b7777" stroke-width="2"/><path d="M19 38 18 15 39 31Z" fill="#c98255"/><path d="M101 38 102 15 82 31Z" fill="#929394"/><path d="M27 47 Q37 31 49 45 Q43 58 29 59Z" fill="#c98255"/><path d="M72 43 Q89 30 96 48 L91 61 Q76 60 72 43Z" fill="#929394"/><ellipse cx="60" cy="70" rx="18" ry="13" fill="#fff"/><circle cx="45" cy="57" r="3" fill="#51434a"/><circle cx="76" cy="57" r="3" fill="#51434a"/><path d="M56 66 Q60 62 64 66 L60 70Z" fill="#cf8797"/><path d="M60 70 Q55 77 49 73 M60 70 Q65 77 71 73" fill="none" stroke="#806b6d" stroke-width="1.5" stroke-linecap="round"/><path d="M40 70 18 66 M40 75 17 78 M80 70 102 66 M80 75 103 78" stroke="#9b8585" stroke-width="1.3" stroke-linecap="round"/></svg><strong>Kotek</strong><small>Rudy, biały i szary – mruczący pomocnik</small></button>
-    <button class="object" id="letter"><div class="art">💌</div><strong>List</strong><small>Otwórz, kiedy będziesz gotowa</small></button>
-    <button class="object locked" id="gift" disabled><div class="art">🎁</div><strong>Prezent</strong><small id="giftHint">Najpierw przeczytaj list</small></button>
-   </div>
-   <p class="table-note">Wskazówka: list kryje klucz do kolejnej niespodzianki.</p>
-  </div>
- </div>
-</section>
+    <button class="blow" id="blowBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zM19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+      <span id="blowLabel">Zdmuchnij świeczki</span>
+    </button>
+    <button class="skip" id="skipBtn" type="button">Mikrofon nie działa? Zgaś świeczki</button>
+  </main>
 
-<div class="overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal"><button class="close" id="closeModal" aria-label="Zamknij">×</button><div id="modalContent"></div></div>
-</div>
+  <!-- 2. List z życzeniami -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <article class="letter" id="letter">
 
-<section class="screen" id="ticketScreen">
- <div class="scene-wrap" style="max-width:760px">
-  <div class="section-head"><div class="eyebrow">Twój prezent</div><h2 class="script">Pakuj walizkę, Wiktoria!</h2><p class="subtle">Przed Tobą kilka dni tylko dla nas.</p></div>
-  <div class="card" style="padding:clamp(20px,4vw,38px)">
-   <div class="eyebrow">karta pokładowa · niespodzianka urodzinowa</div>
-   <div class="ticket">
-    <div class="ticket-main">
-     <div class="ticket-label">Kierunek podróży</div>
-     <div class="ticket-route"><div><div class="airport">BER</div><small>Berlin</small></div><div class="route-line"></div><div style="text-align:right"><div class="airport">BUD</div><small>Budapeszt</small></div></div>
-     <div class="ticket-meta"><div><span>Pasażerka</span><b>Wiktoria</b></div><div><span>Wylot</span><b>15 stycznia 2027</b></div><div><span>Powrót</span><b>17 stycznia 2027</b></div><div><span>Klasa</span><b>Urodzinowa</b></div></div>
-    </div>
-    <div class="ticket-side"><div class="ticket-label">Miejsce</div><div class="big">23A</div><div class="ticket-label">Ważny na</div><div class="big">♡</div><small>piękne wspomnienia</small></div>
-   </div>
-   <p class="subtle" style="font-size:.8rem">To pamiątkowy bilet-niespodzianka. Szczegóły lotu i numer rezerwacji znajdują się w dokumentach podróży.</p>
-   <div style="text-align:center;margin-top:24px"><button class="btn" id="toJourney">Odkryj nasz plan podróży</button></div>
-  </div>
- </div>
-</section>
+      <h2>Kochana Wiktorio,</h2>
 
-<section class="screen" id="journey">
- <div class="journey-wrap">
-  <div class="trip-hero"><div><div class="eyebrow" style="color:#ffeaf0">14–17 stycznia 2027</div><h2 class="script">Budapeszt</h2><p>Mała ucieczka, wielkie wspomnienia.</p></div></div>
-  <div class="section-head"><div class="eyebrow">nasza baza wypadowa</div><h2 class="script">Trochę luksusu i dużo odpoczynku</h2></div>
-  <div class="stay-grid">
-   <div class="stay"><div class="icon">🏨</div><div><h3>Hilton Budapest</h3><p>15–17 stycznia · 2 noce · śniadania w cenie<br>Tuż obok Baszty Rybackiej i Kościoła Macieja.</p></div></div>
-   <div class="stay"><div class="icon">✈️</div><div><h3>Noc przy lotnisku w Berlinie</h3><p>14/15 stycznia · wygodny nocleg przed poranną podróżą.</p></div></div>
-  </div>
-  <div class="section-head" style="margin:32px 0 14px"><div class="eyebrow">to nas czeka</div><h2 class="script" style="font-size:2.7rem">Przyjemności w planie</h2></div>
-  <div class="activity-grid">
-   <div class="activity"><div class="icon">♨️</div><b>Termy</b><small class="subtle">Chwila relaksu</small></div>
-   <div class="activity"><div class="icon">⛸️</div><b>Lodowisko</b><small class="subtle">Zimowa zabawa</small></div>
-   <div class="activity"><div class="icon">🏛️</div><b>Zwiedzanie</b><small class="subtle">Piękne zakątki miasta</small></div>
-   <div class="activity"><div class="icon">🚢</div><b>Rejs Dunajem</b><small class="subtle">Budapeszt po zmroku</small></div>
-  </div>
-  <div class="section-head" style="margin:32px 0 18px"><div class="eyebrow">dzień po dniu</div><h2 class="script">Nasz plan wycieczki</h2><p class="subtle">Kliknij dzień, aby zobaczyć szczegóły.</p></div>
-  <div class="day-grid">
-   <button class="day" aria-expanded="false"><div class="day-top"><div><div class="date">CZWARTEK · 14.01</div><h3>Ruszamy w drogę</h3></div><span>＋</span></div><div class="day-items"><div><span>01</span> FlixBus do Berlina</div><div><span>02</span> Zakwaterowanie w hotelu przy lotnisku</div><div><span>03</span> Odpoczynek przed podróżą</div></div></button>
-   <button class="day" aria-expanded="false"><div class="day-top"><div><div class="date">PIĄTEK · 15.01</div><h3>Witaj, Budapeszcie!</h3></div><span>＋</span></div><div class="day-items"><div><span>01</span> Przelot z Berlina do Budapesztu</div><div><span>02</span> Przejazd i zakwaterowanie w Hilton Budapest</div><div><span>03</span> Pierwsze zwiedzanie miasta</div><div><span>04</span> Dobry obiad</div><div><span>05</span> Wieczorny rejs po Dunaju</div><div><span>06</span> Kolacja</div></div></button>
-   <button class="day" aria-expanded="false"><div class="day-top"><div><div class="date">SOBOTA · 16.01</div><h3>Dzień pełen wrażeń</h3></div><span>＋</span></div><div class="day-items"><div><span>01</span> Śniadanie w hotelu</div><div><span>02</span> Relaks w termach</div><div><span>03</span> Dalsze zwiedzanie Budapesztu</div><div><span>04</span> Obiad</div><div><span>05</span> Lodowisko</div><div><span>06</span> Kolacja i wieczór dla nas</div></div></button>
-   <button class="day" aria-expanded="false"><div class="day-top"><div><div class="date">NIEDZIELA · 17.01</div><h3>Do następnej przygody</h3></div><span>＋</span></div><div class="day-items"><div><span>01</span> Śniadanie w hotelu</div><div><span>02</span> Wymeldowanie i lot powrotny do Berlina</div><div><span>03</span> FlixBus do Szczecina</div><div><span>04</span> Koniec wycieczki, początek pięknych wspomnień</div></div></button>
-  </div>
-  <div class="finale"><div class="heart">♡</div><div class="eyebrow">dla Ciebie, Wiktoria</div><h2 class="script">Wszystkiego<br>Najlepszego!</h2><p class="subtle">Niech ten rok przyniesie Ci mnóstwo powodów do uśmiechu.<br>A ta podróż będzie jednym z pięknych wspomnień.</p><div style="font-family:'Cormorant Garamond';font-size:1.5rem;color:#a85f78">Z miłością ♡</div></div>
- </div>
-</section>
+      <!-- ✏️ TUTAJ ZMIEŃ TREŚĆ ŻYCZEŃ -->
+      <p>
+        w dniu Twoich urodzin życzę Ci mnóstwa radości, uśmiechu
+        i wszystkiego, co sprawia, że serce robi się lekkie.
+      </p>
+      <p>
+        Niech każdy dzień będzie pełen miłych niespodzianek
+        i ludzi, którzy Cię kochają. Spełnienia marzeń, zdrowia
+        i spokoju.
+      </p>
+      <p>
+        Dziękuję, że jesteś. Wszystkiego najlepszego!
+      </p>
 
-<script>
-const $=s=>document.querySelector(s);
-const screens=["intro","table","ticketScreen","journey"];
-function show(id){screens.forEach(x=>$("#"+x).classList.toggle("active",x===id));window.scrollTo({top:0,behavior:"smooth"});}
-const candleRow=$("#candles");
-for(let i=0;i<23;i++){const c=document.createElement("div");c.className="candle";const f=document.createElement("i");f.className="flame";c.appendChild(f);candleRow.appendChild(c);}
-let audioContext,stream,blown=false;
-$("#micButton").addEventListener("click",async()=>{
- const status=$("#micStatus");const button=$("#micButton");
- if(!navigator.mediaDevices?.getUserMedia){status.textContent="Ta przeglądarka nie udostępnia mikrofonu. Otwórz stronę w Safari lub Chrome przez HTTPS.";return;}
- button.disabled=true;status.textContent="Proszę o dostęp do mikrofonu…";
- try{
-  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-  audioContext=new (window.AudioContext||window.webkitAudioContext)();
-  const source=audioContext.createMediaStreamSource(stream),analyser=audioContext.createAnalyser();
-  analyser.fftSize=2048;source.connect(analyser);const data=new Uint8Array(analyser.fftSize);
-  status.textContent="Mikrofon działa. Teraz mocno dmuchnij w stronę świeczek!";
-  button.textContent="Mikrofon aktywny";
-  let loudFrames=0,quietFrames=0,armed=false;
-  function listen(){
-   if(blown)return;
-   analyser.getByteTimeDomainData(data);let sum=0;
-   for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v;}
-   const rms=Math.sqrt(sum/data.length);
-   if(rms>.075){loudFrames++;quietFrames=0;}else{quietFrames++;if(quietFrames>12)loudFrames=0;}
-   if(loudFrames>5){armed=true;}
-   if(armed&&loudFrames>9){extinguish();return;}
-   requestAnimationFrame(listen);
-  }
-  listen();
- }catch(e){status.textContent="Nie udało się uruchomić mikrofonu. Sprawdź uprawnienia przeglądarki i spróbuj ponownie.";button.disabled=false;}
-});
-function extinguish(){
- if(blown)return;blown=true;
- document.querySelectorAll(".candle").forEach(c=>c.classList.add("out"));
- $("#micStatus").textContent="Wszystkie świeczki zgasły. Niech spełni się Twoje życzenie!";
- if(stream)stream.getTracks().forEach(t=>t.stop());
- if(audioContext)audioContext.close();
- setTimeout(()=>show("table"),1900);
-}
-const modal=$("#modal"),content=$("#modalContent");
-function openModal(html){content.innerHTML=html;modal.classList.add("show");}
-function closeModal(){modal.classList.remove("show");}
-$("#closeModal").onclick=closeModal;
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
-$("#flowers").onclick=()=>openModal('<div class="section-head"><div class="eyebrow">odrobina koloru</div><h2 class="script" id="modalTitle">Kwiaty dla Ciebie</h2></div><div style="font-size:5rem;text-align:center">🌷🌸🌹</div><p class="subtle" style="text-align:center">Bo każdy piękny dzień zasługuje na kwiaty.</p>');
-$("#cat").onclick=()=>openModal('<div class="section-head"><div class="eyebrow">mruczący towarzysz</div><h2 class="script" id="modalTitle">Miau, Wiktoria!</h2></div><div style="font-size:5rem;text-align:center">🐈</div><p class="subtle" style="text-align:center">Ten mały strażnik pilnuje, żebyś nie zapomniała o głaskaniu i odpoczynku.</p>');
-let readLetter=false;
-$("#letter").onclick=()=>openModal('<div class="eyebrow">otwórz z czułością</div><h2 class="script" id="modalTitle" style="font-size:2.6rem;color:#a85f78">Kilka słów dla Ciebie</h2><div class="letter-paper"><h3>Wiktorio,</h3><p class="letter-placeholder">Tutaj pojawi się Twój osobisty list z życzeniami. Jego treść uzupełnimy, kiedy ją prześlesz.</p><p style="font-family:Cormorant Garamond;font-size:1.3rem;color:#a85f78">♡</p></div><button class="btn" id="readButton">Przeczytałam list</button>');
-$("#modalContent").addEventListener("click",e=>{if(e.target.id==="readButton"){readLetter=true;$("#gift").disabled=false;$("#gift").classList.remove("locked");$("#giftHint").textContent="Teraz możesz otworzyć prezent";closeModal();}});
-$("#gift").onclick=()=>{if(!readLetter)return;closeModal();show("ticketScreen");};
-$("#toJourney").onclick=()=>show("journey");
-document.querySelectorAll(".day").forEach(day=>day.addEventListener("click",()=>{const open=day.classList.toggle("open");day.setAttribute("aria-expanded",open?"true":"false");day.querySelector(".day-top span").textContent=open?"−":"＋";}));
-const finaleObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){for(let i=0;i<34;i++){const p=document.createElement("i");p.className="confetti";p.style.left=Math.random()*100+"vw";p.style.animationDelay=Math.random()*.9+"s";p.style.background=["#d88da2","#e8c98e","#f4dce3","#fff"][i%4];document.body.appendChild(p);setTimeout(()=>p.remove(),4500);}finaleObserver.disconnect();}},{threshold:.4});
-finaleObserver.observe(document.querySelector(".finale"));
-</script>
+      <p class="sign">Ściskam mocno,<br><strong>Dominik</strong></p>
+      <!-- ✏️ KONIEC -->
+
+      <button class="btn" id="closeBtn" type="button">Zamknij list</button>
+    </article>
+  </div>
+
+  <!-- 3. Prezent: bilet + plan wyjazdu -->
+  <div class="gift" id="gift" aria-hidden="true">
+
+    <!-- Bilet -->
+    <section class="screen ticket-screen">
+      <div class="ticket" id="ticket">
+        <div class="tk-main">
+          <div class="tk-head">
+            <span>Weekend Pass</span>
+            <span>14 – 17 stycznia 2027</span>
+          </div>
+
+          <div class="tk-route">
+            <div class="city">
+              <small>Z</small>
+              <b>BER</b>
+              <em>Berlin</em>
+            </div>
+            <svg class="plane" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 16v-2l-8-5V3.5C13 2.67 12.33 2 11.5 2S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+            <div class="city">
+              <small>DO</small>
+              <b>BUD</b>
+              <em>Budapeszt</em>
+            </div>
+          </div>
+
+          <div class="tk-grid">
+            <div><small>Pasażer</small><strong>Wiktoria</strong></div>
+            <div><small>Wylot</small><strong>15 stycznia, 07:50</strong></div>
+            <div><small>Hotel</small><strong>Hilton Budapest</strong></div>
+            <div><small>Powrót</small><strong>17 stycznia, 10:55</strong></div>
+          </div>
+        </div>
+
+        <div class="tk-stub" id="stub" role="button" tabindex="0" aria-label="Oderwij odcinek biletu">
+          <div class="barcode" aria-hidden="true"></div>
+          <small>Stuknij, aby oderwać odcinek</small>
+        </div>
+      </div>
+
+      <button class="btn" id="planBtn" type="button">Zobacz plan wyjazdu</button>
+    </section>
+
+    <!-- Prezentacja wyjazdu: kafelki -->
+    <section class="trip" id="trip">
+
+      <div class="bento">
+
+        <!-- nagłówek -->
+        <header class="bt hero reveal">
+          <svg class="hs h1" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sp" x="-10" y="-10" width="20" height="20"/></svg>
+          <svg class="hs h2" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sp" x="-10" y="-10" width="20" height="20"/></svg>
+          <svg class="hs h3" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sp" x="-10" y="-10" width="20" height="20"/></svg>
+          <p class="eyebrow">Weekend w</p>
+          <h2>Budapeszt</h2>
+          <p class="dates">14 – 17 stycznia 2027</p>
+        </header>
+
+        <!-- liczby -->
+        <div class="bt stat t-blush reveal">
+          <b id="daysLeft">–</b>
+          <span id="daysLabel">dni do wyjazdu</span>
+        </div>
+        <div class="bt stat t-lav reveal">
+          <b>4</b>
+          <span>dni wyjazdu</span>
+        </div>
+
+        <!-- hotel -->
+        <article class="bt hotel t-cream wide reveal">
+          <p class="label">Gdzie śpimy</p>
+          <h3>Hilton Budapest</h3>
+          <p>Mieszkamy w samym sercu Dzielnicy Zamkowej, kilka kroków od Baszty Rybackiej i Kościoła Macieja.</p>
+        </article>
+
+        <div class="bt mini t-peach reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8 3c-1 1.500 1 2.500 0 4M12 3c-1 1.500 1 2.500 0 4"/></svg>
+          <b>Śniadania</b>
+          <span>w hotelu</span>
+        </div>
+        <div class="bt mini t-rose reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.500C13 2.670 12.330 2 11.500 2S10 2.670 10 3.500V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500l8 2.500z"/></svg>
+          <b>1 noc</b>
+          <span>w hotelu na lotnisku</span>
+        </div>
+
+      </div>
+
+      <!-- Co nas czeka -->
+      <h3 class="section-title reveal">Co nas czeka</h3>
+      <div class="bento acts">
+
+        <button type="button" class="bt act t-rose reveal a-see">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-8M18 20v-8M10 20v-8M14 20v-8M3 12h18L12 4 3 12z"/></svg></span>
+          <b>Zwiedzanie</b>
+        </button>
+
+        <button type="button" class="bt act t-lav reveal a-spa">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0M3 20c3-3 6 3 9 0s6 3 9 0"/></svg></span>
+          <b>Termy</b>
+        </button>
+
+        <button type="button" class="bt act t-blush reveal a-ice">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19M12 2l-2.500 2.500M12 2l2.500 2.500M12 22l-2.500-2.500M12 22l2.500-2.500"/></svg></span>
+          <b>Lodowisko</b>
+        </button>
+
+        <button type="button" class="bt act t-peach reveal a-food">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg></span>
+          <b>Jedzenie</b>
+        </button>
+
+      </div>
+
+      <!-- Plan wyjazdu -->
+      <h3 class="section-title reveal">Plan wyjazdu</h3>
+      <div class="days">
+
+        <article class="bt day t-cream reveal">
+          <div class="day-head"><b>Czwartek</b><span>14 stycznia</span></div>
+          <ul>
+            <li>FlixBus do Berlina</li>
+            <li>Noc w hotelu na lotnisku</li>
+          </ul>
+        </article>
+
+        <article class="bt day t-blush reveal">
+          <div class="day-head"><b>Piątek</b><span>15 stycznia</span></div>
+          <ul>
+            <li>Przylot do Budapesztu <time>lot 07:50</time></li>
+            <li>Dojazd do hotelu</li>
+            <li>Zwiedzanie</li>
+            <li>Obiad</li>
+            <li>Rejs po Dunaju</li>
+            <li>Kolacja</li>
+          </ul>
+        </article>
+
+        <article class="bt day t-lav reveal">
+          <div class="day-head"><b>Sobota</b><span>16 stycznia</span></div>
+          <ul>
+            <li>Śniadanie w hotelu</li>
+            <li>Termy</li>
+            <li>Zwiedzanie</li>
+            <li>Obiad</li>
+            <li>Lodowisko</li>
+            <li>Kolacja</li>
+          </ul>
+        </article>
+
+        <article class="bt day t-peach reveal">
+          <div class="day-head"><b>Niedziela</b><span>17 stycznia</span></div>
+          <ul>
+            <li>Śniadanie w hotelu</li>
+            <li>Lot powrotny <time>lot 10:55</time></li>
+            <li>FlixBus do Szczecina</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <footer class="trip-end reveal">
+        <div class="divider" aria-hidden="true"><b></b></div>
+        <p>Wszystkiego Najlepszego</p>
+      </footer>
+
+    </section>
+  </div>
+
+  <div class="glow" id="glow" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
