@@ -170,13 +170,23 @@ body.dark .title small{color:#ffd9e4}
 /* ---------- WSTĘP ---------- */
 .wish{position:absolute;left:0;right:0;top:30%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   padding:0 24px;opacity:0;pointer-events:none;transition:opacity 1.2s ease;z-index:3}
-.wish.on{opacity:1}
+.wish.on{opacity:1;pointer-events:auto}
 .wish p{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,7vw,2rem);line-height:1.4;color:var(--ink)}
 .wish p span{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.35em;margin-top:6px;background:linear-gradient(100deg,#8a2f55,#c9507a 60%,#a8456b);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.05em .1em}
 .wish svg{width:22px;height:22px;color:var(--gold);margin:0 auto 16px;animation:tw 2.6s ease-in-out infinite}
 .wish svg+svg{margin:18px auto 0;animation-delay:-1.3s}
 #sceneCake.pre{opacity:0;transform:scale(.94);pointer-events:none}
 
+
+.wish{top:44%}
+.wish p{font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,6vw,1.7rem);line-height:1.4;color:var(--ink);transition:opacity .5s}
+.ready{margin-top:22px;padding:13px 34px;border-radius:99px;background:linear-gradient(135deg,#e8789a,#a8456b);color:#fff;font-family:var(--serif);font-size:1.05rem;letter-spacing:.06em;box-shadow:0 10px 24px rgba(156,63,102,.35);transition:opacity .5s;animation:breathe 2s ease-in-out infinite}
+.title{transform-origin:50% 0;transition:transform 1.2s cubic-bezier(.3,.8,.3,1),opacity 1.4s,color 1.4s}
+.stage.intro .title{transform:translateY(12vh) scale(1.3)}
+.hold{display:none!important}
+.wishline{margin-top:14px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.5rem;color:var(--deep);animation:fadein 1.2s both}
+@keyframes fadein{from{opacity:0;translate:0 8px}}
+.pill:not(.hold){animation:fadein 1s both}
 /* ---------- TABLICA ---------- */
 .board{position:fixed;inset:0;z-index:16;opacity:0;pointer-events:none;transition:opacity 1s;background:#9a6a3f;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
 .board.on{opacity:1;pointer-events:auto}
@@ -318,7 +328,8 @@ body.dark .title small{color:#ffd9e4}
   </div>
 
   <!-- ===== TORT ===== -->
-  <div class="wish" id="wish"><svg viewBox="-10 -10 20 20"><use href="#sparkle"/></svg><p>Zanim zdmuchniesz świeczki,<span>pomyśl życzenie</span></p><svg viewBox="-10 -10 20 20"><use href="#sparkle"/></svg></div>
+  <audio id="song" preload="auto"><source src="stolat.mp3"><source src="stolat.m4a"><source src="stolat.wav"><source src="stolat.aac"><source src="stolat.ogg"></audio>
+  <div class="wish" id="wish"><p id="introTxt">Podgłośnij dźwięk</p><button class="ready" id="readyBtn" type="button">Gotowe</button></div>
   <section class="scene pre" id="sceneCake">
     <div class="glowc" id="glowc"></div>
     <svg id="cake" viewBox="0 0 320 340" aria-label="Tort z 23 świeczkami">
@@ -357,7 +368,8 @@ body.dark .title small{color:#ffd9e4}
         <g class="smoke"><circle cx="22" cy="-14" r="5" fill="#fff" opacity=".7"/><circle cx="18" cy="-20" r="4" fill="#fff" opacity=".6"/></g>
       </g>
     </svg>
-    <button class="pill" id="blowBtn" type="button">
+    <div class="wishline hold" id="wishLine">Pomyśl życzenie</div>
+    <button class="pill hold" id="blowBtn" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
       <span id="blowLabel">Zdmuchnij świeczki</span>
     </button>
@@ -640,12 +652,33 @@ body.dark .title small{color:#ffd9e4}
   blowBtn.addEventListener('click',startMic);
   skipBtn.addEventListener('click',blowOut);
   document.addEventListener('pointerdown',function(){ if(ctx&&ctx.state==='suspended') ctx.resume() });
-  var wishEl=$('wish'), cakeScene=$('sceneCake');
+  var wishEl=$('wish'), cakeScene=$('sceneCake'), song=$('song'), introTxt=$('introTxt'), readyBtn=$('readyBtn'), wishLine=$('wishLine');
+  var started=false;
+  stage.classList.add('intro');
   setTimeout(function(){wishEl.classList.add('on')},500);
-  setTimeout(function(){wishEl.classList.remove('on')},5200);
-  setTimeout(function(){cakeScene.classList.remove('pre')},6400);
-  setTimeout(startMic,8600);
-  setTimeout(function(){ if(!done) skipBtn.classList.add('show') },26500);
+  function afterSong(){
+    wishLine.classList.remove('hold');
+    setTimeout(function(){
+      wishLine.classList.add('hold'); blowBtn.classList.remove('hold');
+      startMic();
+      setTimeout(function(){ if(!done) skipBtn.classList.add('show') },20000);
+    },3500);
+  }
+  function playSong(){
+    var fin=false;
+    function end(){ if(fin) return; fin=true; afterSong() }
+    song.addEventListener('ended',end);
+    setTimeout(end,15500);
+    try{ var pr=song.play(); if(pr&&pr.catch) pr.catch(function(){ setTimeout(end,800) }); }catch(e){ setTimeout(end,800) }
+  }
+  readyBtn.addEventListener('click',function(){
+    if(started) return; started=true;
+    try{ var u=song.play(); if(u&&u.then) u.then(function(){song.pause(); song.currentTime=0}).catch(function(){}); }catch(e){}
+    readyBtn.style.opacity=0; readyBtn.style.pointerEvents='none';
+    introTxt.textContent='Gotowe, teraz przejdźmy do tortu';
+    setTimeout(function(){stage.classList.remove('intro'); wishEl.classList.remove('on')},2000);
+    setTimeout(function(){cakeScene.classList.remove('pre'); playSong()},3200);
+  });
 
   /* ---------- list ---------- */
   var overlay=$('overlay'), hint=$('hint'), tableSvg=$('table');
