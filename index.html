@@ -157,56 +157,129 @@ body.dark .title small{color:#ffd9e4}
   font-family:var(--serif);font-size:1.05rem;letter-spacing:.05em;box-shadow:0 12px 28px rgba(156,63,102,.35);opacity:0;transition:opacity 1s 1.4s}
 .screen.on .go{opacity:1}
 
-/* ---------- PLAN ---------- */
-.plan{position:fixed;inset:0;z-index:16;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
-  background:linear-gradient(#fff1f5,#ffd9e4 50%,#f8bfd2);opacity:0;pointer-events:none;transition:opacity 1s;
-  padding:max(24px,env(safe-area-inset-top)) 14px 60px}
-.plan.on{opacity:1;pointer-events:auto}
-.wrap{max-width:460px;margin:0 auto}
-.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.t{border-radius:26px;padding:18px;box-shadow:0 10px 26px rgba(156,63,102,.13);border:1px solid rgba(255,255,255,.7);
-  opacity:0;transform:translateY(26px) scale(.97);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.3,1)}
-.t.in{opacity:1;transform:none}
-.w2{grid-column:1/-1}
-.c-rose{background:linear-gradient(145deg,#fff0f4,#f9c6d6)}
-.c-blush{background:linear-gradient(145deg,#ffe9ef,#f4aac3)}
-.c-cream{background:linear-gradient(145deg,#fffdfa,#fff0e6)}
-.c-lav{background:linear-gradient(145deg,#f6eefd,#e2d0f6)}
-.c-peach{background:linear-gradient(145deg,#fff3ea,#ffd3bc)}
-.lab{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.hero{text-align:center;padding:34px 12px 28px;position:relative;overflow:hidden}
-.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(3.4rem,16.5vw,5.2rem);line-height:1.1;white-space:nowrap;
-  background:linear-gradient(100deg,#9c3f66,#e8789a 40%,#c9a06b 65%,#9c3f66);background-size:220% auto;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite;padding:.04em .1em .12em}
-.hero .d{font-family:var(--serif);font-weight:600;letter-spacing:.08em;color:var(--ink);margin-top:2px}
-.sp{position:absolute;width:14px;height:14px;color:var(--gold);animation:tw 3s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
-.hotel h2{font-family:var(--serif);font-weight:700;font-size:1.7rem;color:var(--deep);margin:6px 0 8px}
-.hotel p{font-size:.95rem;line-height:1.55;color:#7a4a60}
-.mini{text-align:center;padding:20px 10px}
-.mini svg{width:30px;height:30px;margin:0 auto 8px;color:var(--deep)}
-.mini b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--deep)}
-.mini span{display:block;font-size:.78rem;color:#8a5a70;margin-top:3px}
-.note{font-size:.86rem;line-height:1.5;color:#8a5a70;text-align:center;padding:14px 18px}
-.h{font-family:var(--script);font-weight:400;font-size:2.7rem;text-align:center;color:var(--deep);margin:34px 0 14px;line-height:1.1}
-.act{text-align:center;padding:24px 8px 20px;cursor:pointer}
-.act .ic{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.72);display:grid;place-items:center;margin:0 auto 12px;color:var(--deep);box-shadow:0 6px 14px rgba(156,63,102,.12)}
-.act .ic svg{width:30px;height:30px}
-.act b{font-family:var(--serif);font-size:1.12rem;color:var(--deep)}
-.act.pop .ic{animation:pop .9s}
-@keyframes pop{30%{transform:scale(1.2) rotate(-10deg)}60%{transform:scale(.95) rotate(8deg)}}
-.act:active{transform:scale(.97)}
-.day{padding:20px 20px 16px}
-.day header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed rgba(156,63,102,.3);padding-bottom:9px;margin-bottom:8px}
-.day h3{font-family:var(--serif);font-size:1.4rem;color:var(--deep)}
-.day header span{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:#a87a8e}
-.day li{list-style:none;display:flex;align-items:center;gap:11px;padding:7px 0;font-size:.98rem}
-.day li:before{content:"";flex:none;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
-.day em{font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.75);padding:3px 9px;border-radius:99px;color:var(--deep)}
-.end{text-align:center;padding:46px 0 30px}
-.end p{font-family:var(--script);font-size:clamp(2.8rem,13vw,3.8rem);line-height:1.15;
-  background:linear-gradient(100deg,#9c3f66,#e8789a 45%,#c9a06b 70%,#9c3f66);background-size:220% auto;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite;padding:.05em .1em}
+/* ---------- WSTĘP ---------- */
+.wish{position:absolute;left:0;right:0;top:30%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:0 24px;opacity:0;pointer-events:none;transition:opacity 1.2s ease;z-index:3}
+.wish.on{opacity:1}
+.wish p{font-family:var(--script);font-size:clamp(2.4rem,11vw,3.4rem);line-height:1.25;color:var(--deep)}
+.wish p span{display:block;font-size:1.25em;background:linear-gradient(100deg,#9c3f66,#e8789a 45%,#c9a06b);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.05em .1em}
+.wish svg{width:22px;height:22px;color:var(--gold);margin:0 auto 16px;animation:tw 2.6s ease-in-out infinite}
+.wish svg+svg{margin:18px auto 0;animation-delay:-1.3s}
+#sceneCake.pre{opacity:0;transform:scale(.94);pointer-events:none}
+
+/* ---------- TABLICA ---------- */
+.board{position:fixed;inset:0;z-index:16;opacity:0;pointer-events:none;transition:opacity 1s;background:#9a6a3f;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+.board.on{opacity:1;pointer-events:auto}
+.cork{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;
+  border:7px solid #b98852;box-shadow:inset 0 0 40px rgba(70,35,10,.55),0 0 0 2px #8a5c34;
+  background-color:#d6a972;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .2  0 0 0 0 .08  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(circle at 20% 15%,rgba(255,235,200,.35),transparent 50%),
+    radial-gradient(circle at 80% 90%,rgba(110,60,20,.25),transparent 55%)}
+.it{position:absolute;rotate:var(--r,0deg);cursor:pointer;text-align:left;
+  filter:drop-shadow(2px 5px 5px rgba(60,30,10,.35));
+  animation:drop .9s var(--d,0s) cubic-bezier(.2,.9,.3,1.15) backwards;transition:scale .25s,translate .25s}
+.it:active{scale:.97}
+.it.static{cursor:default}
+@keyframes drop{from{opacity:0;translate:0 -60px;scale:1.15}}
+.board:not(.on) .it{animation:none;opacity:0}
+.pin{position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--c,#f2a1bd) 40%,var(--c2,#c9507a));box-shadow:1px 3px 3px rgba(60,30,10,.45)}
+.pin:after{content:"";position:absolute;left:5px;top:12px;width:3px;height:7px;background:rgba(40,20,10,.25);border-radius:2px;filter:blur(1px)}
+.tape{position:absolute;top:-10px;left:50%;width:62px;height:20px;margin-left:-31px;rotate:-4deg;z-index:3;opacity:.85;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 5px,rgba(248,196,214,.7) 5px 10px);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.tape.g{background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 5px,rgba(206,232,200,.8) 5px 10px)}
+.tape.l{background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 5px,rgba(222,205,246,.85) 5px 10px)}
+
+/* bilet lotniczy (mały) */
+.mt{width:54%;left:5%;top:3.5%;background:#fffdfa;border-radius:10px;padding:10px 12px 9px;--r:-5deg}
+.mt .a{font-size:.5rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between}
+.mt .r{display:flex;align-items:center;justify-content:space-between;margin:6px 0 4px}
+.mt .r b{font-family:var(--serif);font-size:1.6rem;color:var(--deep);line-height:1}
+.mt .r svg{width:20px;height:20px;color:var(--gold)}
+.mt .bars{height:16px;margin-top:6px}
+.tapme{position:absolute;right:-6px;bottom:-9px;background:#fff;border-radius:99px;padding:2px 9px;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);box-shadow:0 2px 5px rgba(0,0,0,.2);animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 -3px}}
+
+/* paszport */
+.pass{width:29%;right:6%;top:2.5%;aspect-ratio:3/4.1;border-radius:6px 12px 12px 6px;--r:7deg;
+  background:linear-gradient(135deg,#c9507a,#8a2f55);border-left:5px solid #6e2043;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#f3d9a0}
+.pass .em{width:44%;aspect-ratio:1;border:1.5px solid #f3d9a0;border-radius:50%;display:grid;place-items:center}
+.pass .em svg{width:60%;height:60%}
+.pass span{font-family:var(--serif);font-size:.62rem;letter-spacing:.3em;text-indent:.3em}
+
+/* karta planu */
+.mp{width:54%;left:39%;top:20%;background:#fffdf7;border-radius:6px;padding:14px 14px 12px;--r:3.5deg;
+  background-image:repeating-linear-gradient(transparent 0 21px,#f0d9e2 21px 22px);background-position:0 36px}
+.mp h3{white-space:nowrap;font-family:var(--script);font-weight:400;font-size:1.7rem;color:var(--deep);line-height:1;margin-bottom:6px;background:#fffdf7;display:inline-block;padding-right:6px}
+.mp ul{list-style:none;font-family:var(--hand);font-size:1.12rem;color:#6b3a52}
+.mp li{height:22px;line-height:22px}
+
+/* hotel */
+.mh{width:34%;left:4%;top:36%;background:linear-gradient(145deg,#ffe3ec,#fbc3d4);padding:18px 12px 14px;border-radius:3px 3px 14px 3px;--r:-7deg;text-align:center}
+.mh b{font-family:var(--script);font-weight:400;font-size:2.4rem;color:var(--deep);display:block;line-height:1}
+.mh .st{display:flex;justify-content:center;gap:2px;margin-top:6px;color:var(--gold)}
+.mh .st svg{width:11px;height:11px}
+
+/* atrakcje */
+.ma{width:40%;right:4%;top:50%;background:linear-gradient(145deg,#f3e9fd,#dcc9f3);padding:18px 12px 14px;border-radius:3px;--r:5deg;text-align:center}
+.ma b{font-family:var(--script);font-weight:400;font-size:2.2rem;color:var(--deep);display:block;line-height:1.05}
+.ma small{display:block;font-family:var(--hand);font-size:1rem;color:#7a5190;margin-top:4px}
+
+/* bilet autobusowy */
+.mb{width:52%;left:6%;top:57%;background:#f3fbef;border-radius:8px;padding:10px 12px;--r:-3deg;border-left:9px solid #8cc78a;
+  -webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000);mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000)}
+.mb .a{font-size:.52rem;letter-spacing:.24em;text-transform:uppercase;color:#4c8a4a;font-weight:700}
+.mb p{font-family:var(--serif);font-weight:600;font-size:.86rem;color:#2f5a2e;margin-top:5px}
+.mb p span{display:block;font-family:var(--sans);font-weight:400;font-size:.62rem;color:#6b946a;letter-spacing:.08em}
+
+/* ozdoby */
+.stk23{right:8%;top:74%;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c9,#e2bc77);color:#7a4a1e;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:700;font-size:1.5rem;--r:-12deg;border:2px dashed rgba(255,255,255,.7)}
+.note1{left:40%;top:43.5%;background:#fff;padding:7px 11px 6px;font-family:var(--script);font-size:1.45rem;color:var(--deep);--r:-3deg;border-radius:2px;white-space:nowrap}
+.paw{left:8%;top:79%;width:46px;color:#8a5a3a;opacity:.55;--r:-18deg}
+.fls{right:26%;top:69%;width:56px;height:56px;--r:14deg}
+.banner{position:absolute;left:0;right:0;bottom:2.4%;text-align:center;z-index:5;pointer-events:none}
+.banner span{display:inline-block;padding:7px 22px 9px;background:#fffdf7;border-radius:4px;rotate:-1.5deg;box-shadow:0 4px 8px rgba(60,30,10,.3);
+  font-family:var(--script);font-size:clamp(1.7rem,8vw,2.2rem);color:var(--deep);line-height:1.1;animation:drop 1s 1.4s backwards}
+.hint2{position:absolute;left:0;right:0;bottom:11%;text-align:center;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,248,235,.95);text-shadow:0 1px 3px rgba(60,30,10,.7);pointer-events:none}
+
+/* okna */
+.modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .45s}
+.modal.open{opacity:1;pointer-events:auto}
+.mbk{position:absolute;inset:0;background:rgba(80,30,50,.55);backdrop-filter:blur(5px)}
+.mcard{position:relative;width:min(100%,400px);max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  transform:translateY(40px) scale(.9) rotate(-2deg);transition:transform .7s cubic-bezier(.2,.9,.3,1.15)}
+.modal.open .mcard{transform:none}
+.mx{position:absolute;top:8px;right:10px;z-index:5;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);font-size:1.3rem;line-height:1;color:var(--deep);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.modal .ticket{opacity:1;transform:rotate(-1.5deg) scale(.95);margin:0 auto;-webkit-mask:none;mask:none}
+.sheet{background:#fffdf7;border-radius:14px;padding:28px 22px 22px;box-shadow:0 24px 60px rgba(60,10,35,.4)}
+.sheet h2{font-family:var(--script);font-weight:400;font-size:2.8rem;color:var(--deep);text-align:center;line-height:1.1;margin-bottom:12px}
+.sheet .day{padding:10px 0 6px}
+.sheet .day header{border-bottom:1px dashed rgba(156,63,102,.3);padding-bottom:6px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}
+.sheet .day h3{font-family:var(--serif);font-size:1.25rem;color:var(--deep)}
+.sheet .day header span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#a87a8e}
+.sheet li{list-style:none;display:flex;align-items:center;gap:11px;padding:5px 0;font-size:.97rem}
+.sheet li:before{content:"";flex:none;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.sheet em{font-style:normal;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;background:#ffe3ec;padding:3px 9px;border-radius:99px;color:var(--deep)}
+.sheet .nt{font-size:.8rem;color:#8a5a70;line-height:1.45;margin:2px 0 4px 18px}
+.sheet .fin{font-family:var(--script);font-size:2.4rem;text-align:center;color:var(--deep);margin-top:14px;line-height:1.1}
+.hotelc .stars{display:flex;justify-content:center;gap:4px;color:var(--gold);margin:-2px 0 14px}
+.hotelc .stars svg{width:20px;height:20px}
+.hotelc p.d{text-align:center;font-size:.95rem;line-height:1.55;color:#7a4a60;margin-bottom:16px}
+.hotelc .row{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:16px;margin-bottom:9px;background:linear-gradient(145deg,#fff0f4,#fbd3e0);font-family:var(--serif);font-weight:600;color:var(--deep)}
+.hotelc .row:nth-of-type(2){background:linear-gradient(145deg,#fff3ea,#ffd9c4)}
+.hotelc .row:nth-of-type(3){background:linear-gradient(145deg,#f6eefd,#e2d0f6)}
+.hotelc .row svg{width:26px;height:26px;flex:none}
+.pols{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;padding:6px 2px 4px}
+.pol{background:#fff;padding:8px 8px 10px;box-shadow:0 6px 14px rgba(110,44,74,.2);rotate:var(--pr,0deg);position:relative}
+.pol:nth-child(1){--pr:-3deg}.pol:nth-child(2){--pr:2.5deg;margin-top:14px}.pol:nth-child(3){--pr:2deg}.pol:nth-child(4){--pr:-2.5deg;margin-top:12px}.pol:nth-child(5){--pr:-1.5deg;grid-column:1/-1;width:60%;justify-self:center}
+.pol .tape{top:-9px;width:48px;margin-left:-24px}
+.ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:linear-gradient(145deg,#ffe3ec,#f4aac3);display:grid;place-items:center;color:var(--deep)}
+.ph svg{width:38%;opacity:.7}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pol figcaption{font-family:var(--hand);font-weight:700;font-size:1.15rem;text-align:center;color:#6b3a52;margin-top:7px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -215,6 +288,7 @@ body.dark .title small{color:#ffd9e4}
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></symbol>
     <symbol id="sparkle" viewBox="-10 -10 20 20"><path d="M0-9C1 -3 3 -1 9 0 3 1 1 3 0 9-1 3-3 1-9 0-3-1-1-3 0-9Z" fill="currentColor"/></symbol>
     <symbol id="fl" viewBox="-20 -20 40 40">
       <g><ellipse cx="0" cy="-10" rx="7" ry="10"/><ellipse cx="0" cy="-10" rx="7" ry="10" transform="rotate(60)"/><ellipse cx="0" cy="-10" rx="7" ry="10" transform="rotate(120)"/><ellipse cx="0" cy="-10" rx="7" ry="10" transform="rotate(180)"/><ellipse cx="0" cy="-10" rx="7" ry="10" transform="rotate(240)"/><ellipse cx="0" cy="-10" rx="7" ry="10" transform="rotate(300)"/></g>
@@ -234,7 +308,8 @@ body.dark .title small{color:#ffd9e4}
   </div>
 
   <!-- ===== TORT ===== -->
-  <section class="scene" id="sceneCake">
+  <div class="wish" id="wish"><svg viewBox="-10 -10 20 20"><use href="#sparkle"/></svg><p>Zanim zdmuchniesz świeczki,<span>pomyśl życzenie</span></p><svg viewBox="-10 -10 20 20"><use href="#sparkle"/></svg></div>
+  <section class="scene pre" id="sceneCake">
     <div class="glowc" id="glowc"></div>
     <svg id="cake" viewBox="0 0 320 340" aria-label="Tort z 23 świeczkami">
       <defs>
@@ -378,57 +453,110 @@ body.dark .title small{color:#ffd9e4}
     </div>
     <div class="bars"></div>
   </div>
-  <button class="go" id="planBtn" type="button">Zobacz plan wyjazdu</button>
+  <button class="go" id="planBtn" type="button">Zobacz plan wycieczki</button>
 </div>
 
-<!-- ===== PLAN ===== -->
-<div class="plan" id="plan">
-  <div class="wrap">
-    <div class="bento">
-      <div class="t hero c-rose w2">
-        <svg class="sp" style="left:12%;top:20%"><use href="#sparkle"/></svg>
-        <svg class="sp" style="right:10%;top:32%;width:10px;height:10px;animation-delay:-1s"><use href="#sparkle"/></svg>
-        <svg class="sp" style="left:26%;bottom:14%;width:10px;height:10px;animation-delay:-2s"><use href="#sparkle"/></svg>
-        <div class="lab">Weekend w</div>
-        <h1>Budapeszt</h1>
-        <div class="d">14 – 17 stycznia 2027</div>
-      </div>
+<!-- ===== TABLICA ===== -->
+<div class="board" id="board">
+  <div class="cork">
+    <button class="it mt" data-open="m-ticket" style="--d:.1s" type="button">
+      <i class="pin"></i>
+      <div class="a"><span>Weekend Pass</span><span>2027</span></div>
+      <div class="r"><b>BER</b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><b>BUD</b></div>
+      <div class="bars"></div>
+      <span class="tapme">dotknij</span>
+    </button>
 
-      <div class="t hotel c-cream w2">
-        <div class="lab">Gdzie śpimy</div>
-        <h2>Hilton Budapest</h2>
-        <p>Mieszkamy w samym sercu Dzielnicy Zamkowej, kilka kroków od Baszty Rybackiej i Kościoła Macieja.</p>
-      </div>
-      <div class="t mini c-peach">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>
-        <b>Śniadania</b><span>w hotelu</span>
-      </div>
-      <div class="t mini c-lav">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
-        <b>1 noc</b><span>w hotelu na lotnisku</span>
-      </div>
-      <div class="t note c-cream w2">Noc przed lotem (14–15 stycznia) spędzamy w hotelu przy lotnisku w Berlinie, bo wylot jest o 07:50.</div>
+    <div class="it static pass" style="--d:.3s"><i class="pin" style="--c:#d9c4f4;--c2:#8e66c8"></i>
+      <div class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+      <span>PASZPORT</span>
     </div>
 
-    <h2 class="h">Co nas czeka</h2>
-    <div class="bento">
-      <div class="t act c-blush"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18M4 17h16"/></svg></div><b>Zwiedzanie</b></div>
-      <div class="t act c-lav"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg></div><b>Termy</b></div>
-      <div class="t act c-rose"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg></div><b>Lodowisko</b></div>
-      <div class="t act c-peach"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6M17 21V3c-2 1-3.5 4-3.5 8 0 1.5.8 2 2 2H17"/></svg></div><b>Jedzenie</b></div>
+    <button class="it mp" data-open="m-plan" style="--d:.5s" type="button"><i class="tape"></i>
+      <h3>Plan podróży</h3>
+      <ul><li>Czwartek</li><li>Piątek</li><li>Sobota</li><li>Niedziela</li></ul>
+    </button>
+
+    <button class="it mh" data-open="m-hotel" style="--d:.7s" type="button"><i class="pin" style="--c:#fff0b8;--c2:#d9a63a"></i>
+      <b>Hotel</b>
+      <div class="st"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>
+    </button>
+
+    <div class="it static note1" style="--d:.9s">Dla Wiktorii</div>
+
+    <button class="it ma" data-open="m-attr" style="--d:1.1s" type="button"><i class="tape l"></i>
+      <b>Atrakcje</b><small>co nas czeka</small>
+    </button>
+
+    <div class="it static mb" style="--d:1.3s"><i class="tape g"></i>
+      <div class="a">Bilet autobusowy</div>
+      <p>Szczecin → Berlin<span>14 STYCZNIA</span></p>
+      <p>Berlin → Szczecin<span>17 STYCZNIA</span></p>
     </div>
 
-    <h2 class="h">Plan wyjazdu</h2>
-    <div class="bento">
-      <div class="t day c-cream w2"><header><h3>Czwartek</h3><span>14 stycznia</span></header><ul><li>FlixBus do Berlina</li><li>Noc w hotelu na lotnisku</li></ul></div>
-      <div class="t day c-blush w2"><header><h3>Piątek</h3><span>15 stycznia</span></header><ul><li>Przylot do Budapesztu <em>lot 07:50</em></li><li>Dojazd do hotelu</li><li>Zwiedzanie</li><li>Obiad</li><li>Rejs po Dunaju</li><li>Kolacja</li></ul></div>
-      <div class="t day c-lav w2"><header><h3>Sobota</h3><span>16 stycznia</span></header><ul><li>Śniadanie w hotelu</li><li>Termy</li><li>Zwiedzanie</li><li>Obiad</li><li>Lodowisko</li><li>Kolacja</li></ul></div>
-      <div class="t day c-peach w2"><header><h3>Niedziela</h3><span>17 stycznia</span></header><ul><li>Śniadanie w hotelu</li><li>Lot powrotny <em>lot 10:55</em></li><li>FlixBus do Szczecina</li></ul></div>
-    </div>
+    <div class="it static stk23" style="--d:1.5s">23</div>
+    <svg class="it static paw" viewBox="0 0 24 24" fill="currentColor" style="--d:1.6s"><ellipse cx="12" cy="16" rx="5.5" ry="4.5"/><ellipse cx="5" cy="10" rx="2.2" ry="3"/><ellipse cx="9.5" cy="5.5" rx="2.2" ry="3"/><ellipse cx="14.5" cy="5.5" rx="2.2" ry="3"/><ellipse cx="19" cy="10" rx="2.2" ry="3"/></svg>
+    <svg class="it static fls" viewBox="-20 -20 40 40" style="--d:1.7s"><use href="#fl" x="-20" y="-20" width="40" height="40" fill="#f2b8d4"/></svg>
 
-    <div class="end t c-rose w2" style="margin-top:34px"><p>Wszystkiego Najlepszego</p></div>
+    <div class="hint2">Dotknij kartek, żeby zajrzeć</div>
+    <div class="banner"><span>Wszystkiego Najlepszego</span></div>
   </div>
 </div>
+
+<!-- okna tablicy -->
+<div class="modal" id="m-ticket"><div class="mbk"></div><div class="mcard">
+  <button class="mx" type="button" aria-label="Zamknij">×</button>
+  <div class="ticket">
+    <div class="tk-top"><span>Weekend Pass</span><span>14 – 17 stycznia 2027</span></div>
+    <div class="route"><div><b>BER</b><small>Berlin</small></div>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+      <div style="text-align:right"><b>BUD</b><small>Budapeszt</small></div></div>
+    <div class="grid2">
+      <div><span>Pasażerka</span>Wiktoria</div><div><span>Wylot</span>15 stycznia, 07:50</div>
+      <div><span>Hotel</span>Hilton Budapest</div><div><span>Powrót</span>17 stycznia, 10:55</div>
+    </div>
+    <div class="bars"></div>
+  </div>
+</div></div>
+
+<div class="modal" id="m-plan"><div class="mbk"></div><div class="mcard">
+  <button class="mx" type="button" aria-label="Zamknij">×</button>
+  <div class="sheet">
+    <h2>Plan podróży</h2>
+    <div class="day"><header><h3>Czwartek</h3><span>14 stycznia</span></header><ul><li>FlixBus do Berlina</li><li>Noc w hotelu na lotnisku</li></ul>
+      <p class="nt">Noc przed lotem spędzamy w hotelu przy lotnisku w Berlinie, bo wylot jest o 07:50.</p></div>
+    <div class="day"><header><h3>Piątek</h3><span>15 stycznia</span></header><ul><li>Przylot do Budapesztu <em>lot 07:50</em></li><li>Dojazd do hotelu</li><li>Zwiedzanie</li><li>Obiad</li><li>Rejs po Dunaju</li><li>Kolacja</li></ul></div>
+    <div class="day"><header><h3>Sobota</h3><span>16 stycznia</span></header><ul><li>Śniadanie w hotelu</li><li>Termy</li><li>Zwiedzanie</li><li>Obiad</li><li>Lodowisko</li><li>Kolacja</li></ul></div>
+    <div class="day"><header><h3>Niedziela</h3><span>17 stycznia</span></header><ul><li>Śniadanie w hotelu</li><li>Lot powrotny <em>lot 10:55</em></li><li>FlixBus do Szczecina</li></ul></div>
+    <div class="fin">Wszystkiego Najlepszego</div>
+  </div>
+</div></div>
+
+<div class="modal" id="m-hotel"><div class="mbk"></div><div class="mcard">
+  <button class="mx" type="button" aria-label="Zamknij">×</button>
+  <div class="sheet hotelc">
+    <h2>Hilton Budapest</h2>
+    <div class="stars"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>
+    <p class="d">Mieszkamy w samym sercu Dzielnicy Zamkowej, kilka kroków od Baszty Rybackiej i Kościoła Macieja.</p>
+    <div class="row"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#star"/></svg>Hotel pięciogwiazdkowy</div>
+    <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>Śniadania w hotelu</div>
+    <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0M3 19c3-3 6 3 9 0s6 3 9 0"/></svg>Pokój z widokiem na Dunaj</div>
+  </div>
+</div></div>
+
+<div class="modal" id="m-attr"><div class="mbk"></div><div class="mcard">
+  <button class="mx" type="button" aria-label="Zamknij">×</button>
+  <div class="sheet">
+    <h2>Atrakcje</h2>
+    <div class="pols">
+      <figure class="pol"><i class="tape"></i><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg><img src="termy.jpg" alt="" onerror="this.remove()"></div><figcaption>Termy</figcaption></figure>
+      <figure class="pol"><i class="tape l"></i><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg><img src="lodowisko.jpg" alt="" onerror="this.remove()"></div><figcaption>Lodowisko</figcaption></figure>
+      <figure class="pol"><i class="tape g"></i><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18M4 17h16"/></svg><img src="parlament.jpg" alt="" onerror="this.remove()"></div><figcaption>Zwiedzanie</figcaption></figure>
+      <figure class="pol"><i class="tape"></i><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20l-3 5H5zM12 15V4l6 8M12 4L6 12"/></svg><img src="rejs.jpg" alt="" onerror="this.remove()"></div><figcaption>Rejs po Dunaju</figcaption></figure>
+      <figure class="pol"><i class="tape l"></i><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6M17 21V3c-2 1-3.5 4-3.5 8 0 1.5.8 2 2 2H17"/></svg><img src="jedzenie.jpg" alt="" onerror="this.remove()"></div><figcaption>Dobre jedzenie</figcaption></figure>
+    </div>
+  </div>
+</div></div>
 
 <script>
 (function(){
@@ -496,8 +624,12 @@ body.dark .title small{color:#ffd9e4}
   blowBtn.addEventListener('click',startMic);
   skipBtn.addEventListener('click',blowOut);
   document.addEventListener('pointerdown',function(){ if(ctx&&ctx.state==='suspended') ctx.resume() });
-  setTimeout(startMic,2200);
-  setTimeout(function(){ if(!done) skipBtn.classList.add('show') },20000);
+  var wishEl=$('wish'), cakeScene=$('sceneCake');
+  setTimeout(function(){wishEl.classList.add('on')},500);
+  setTimeout(function(){wishEl.classList.remove('on')},5200);
+  setTimeout(function(){cakeScene.classList.remove('pre')},6400);
+  setTimeout(startMic,8600);
+  setTimeout(function(){ if(!done) skipBtn.classList.add('show') },26500);
 
   /* ---------- list ---------- */
   var overlay=$('overlay'), hint=$('hint'), tableSvg=$('table');
@@ -525,27 +657,17 @@ body.dark .title small{color:#ffd9e4}
     setTimeout(function(){$('flash').classList.remove('on')},2500);
   });
 
-  /* ---------- plan ---------- */
-  var plan=$('plan');
-  $('planBtn').addEventListener('click',function(){
-    plan.classList.add('on'); plan.scrollTop=0; watch();
+  /* ---------- tablica ---------- */
+  var board=$('board');
+  $('planBtn').addEventListener('click',function(){ board.classList.add('on') });
+  var openM=null;
+  function closeM(){ if(openM){openM.classList.remove('open'); openM=null} }
+  board.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click',function(){ openM=$(b.getAttribute('data-open')); openM.classList.add('open') });
   });
-  function watch(){
-    var tiles=plan.querySelectorAll('.t');
-    if(!('IntersectionObserver' in window)){tiles.forEach(function(t){t.classList.add('in')});return}
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){
-        var el=e.target, idx=Array.prototype.indexOf.call(el.parentNode.children,el);
-        setTimeout(function(){el.classList.add('in')}, (idx%2)*120);
-        io.unobserve(el);
-      }});
-    },{root:plan,threshold:.12});
-    tiles.forEach(function(t){io.observe(t)});
-  }
-  plan.querySelectorAll('.act').forEach(function(a){
-    a.addEventListener('click',function(){
-      a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop');
-    });
+  document.querySelectorAll('.modal').forEach(function(m){
+    m.querySelector('.mbk').addEventListener('click',closeM);
+    m.querySelector('.mx').addEventListener('click',closeM);
   });
 })();
 </script>
