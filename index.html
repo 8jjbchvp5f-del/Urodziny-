@@ -88,6 +88,16 @@ body.dark .title small{color:#ffd9e4}
 .hint{margin-top:6px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);opacity:.75;min-height:1.2em;text-align:center;transition:opacity .5s}
 .btn-g{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
 #env{animation:bob 3.4s ease-in-out infinite}
+
+#flapC,#flapOpen{transform-box:view-box;transform-origin:135px 206px;transition:transform .7s ease,opacity .3s .35s}
+#flapOpen{transform:scaleY(0);opacity:0}
+#paper{transition:transform 1s .55s cubic-bezier(.3,1.3,.5,1)}
+.env-open #flapC{transform:scaleY(0);opacity:0}
+.env-open #flapOpen{transform:scaleY(1);opacity:1;transition:transform .7s .3s ease,opacity .1s .3s}
+.env-open #paper{transform:translateY(-44px) rotate(-3deg)}
+.env-open #env{animation:none}
+.env-ready #paper{cursor:pointer;animation:pbob 2.6s ease-in-out infinite}
+@keyframes pbob{50%{translate:0 -4px}}
 #gift{animation:bob 3.4s ease-in-out -1.2s infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
 #env:active{transform:scale(.97)}
@@ -161,8 +171,8 @@ body.dark .title small{color:#ffd9e4}
 .wish{position:absolute;left:0;right:0;top:30%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   padding:0 24px;opacity:0;pointer-events:none;transition:opacity 1.2s ease;z-index:3}
 .wish.on{opacity:1}
-.wish p{font-family:var(--script);font-size:clamp(2.4rem,11vw,3.4rem);line-height:1.25;color:var(--deep)}
-.wish p span{display:block;font-size:1.25em;background:linear-gradient(100deg,#9c3f66,#e8789a 45%,#c9a06b);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.05em .1em}
+.wish p{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,7vw,2rem);line-height:1.4;color:var(--ink)}
+.wish p span{display:block;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.35em;margin-top:6px;background:linear-gradient(100deg,#8a2f55,#c9507a 60%,#a8456b);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.05em .1em}
 .wish svg{width:22px;height:22px;color:var(--gold);margin:0 auto 16px;animation:tw 2.6s ease-in-out infinite}
 .wish svg+svg{margin:18px auto 0;animation-delay:-1.3s}
 #sceneCake.pre{opacity:0;transform:scale(.94);pointer-events:none}
@@ -397,12 +407,18 @@ body.dark .title small{color:#ffd9e4}
       </g>
 
       <!-- list -->
-      <g id="env" class="btn-g" role="button" aria-label="Otwórz list">
-        <rect x="90" y="206" width="90" height="58" rx="7" fill="#fbd0dd" stroke="#e79ab5"/>
-        <path d="M90 213L135 244 180 213" fill="none" stroke="#e79ab5" stroke-width="1.5"/>
+      <g id="env" class="btn-g" role="button" aria-label="Otwórz kopertę">
+        <path id="flapOpen" d="M90 206L135 172 180 206Z" fill="#e48aa9" stroke="#d27698"/>
+        <rect x="90" y="206" width="90" height="58" rx="7" fill="#f2a3bd" stroke="#e79ab5"/>
+        <g id="paper" role="button" aria-label="Przeczytaj list">
+          <rect x="99" y="214" width="72" height="46" rx="3" fill="#fffdf7" stroke="#e6cdbf"/>
+          <path d="M108 226h54M108 233h54M108 240h36" stroke="#e8b9c8" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M153 250C146 245 147 240 151 240 152 240 153 241 153 242 153 241 154 240 155 240 159 240 160 245 153 250Z" fill="#e8789a"/>
+        </g>
+        <path d="M90 213L135 244 180 213V257Q180 264 173 264H97Q90 264 90 257Z" fill="#fbd0dd" stroke="#e79ab5"/>
         <path d="M90 264L128 236M180 264L142 236" stroke="#f0aac1" stroke-width="1.2" fill="none"/>
-        <path d="M90 208Q90 206 97 206H173Q180 206 180 208L135 240Z" fill="#f6b3c8" stroke="#e79ab5"/>
-        <circle cx="135" cy="238" r="10" fill="#c9507a"/><path d="M135 243C128 238 129 233 133 233 134 233 135 234 135 235 135 234 136 233 137 233 141 233 142 238 135 243Z" fill="#fff"/>
+        <g id="flapC"><path d="M90 208Q90 206 97 206H173Q180 206 180 208L135 240Z" fill="#f6b3c8" stroke="#e79ab5"/>
+        <circle cx="135" cy="238" r="10" fill="#c9507a"/><path d="M135 243C128 238 129 233 133 233 134 233 135 234 135 235 135 234 136 233 137 233 141 233 142 238 135 243Z" fill="#fff"/></g>
       </g>
 
       <!-- prezent -->
@@ -633,7 +649,16 @@ body.dark .title small{color:#ffd9e4}
 
   /* ---------- list ---------- */
   var overlay=$('overlay'), hint=$('hint'), tableSvg=$('table');
-  $('env').addEventListener('click',function(){overlay.classList.add('open')});
+  var envOpen=false, envReady=false, envEl=$('env');
+  envEl.addEventListener('click',function(e){
+    if(!envOpen){
+      envOpen=true; tableSvg.classList.add('env-open');
+      hint.style.opacity=0;
+      setTimeout(function(){envReady=true; tableSvg.classList.add('env-ready'); hint.textContent='Dotknij listu, żeby go przeczytać'; hint.style.opacity=.75},1700);
+      return;
+    }
+    if(envReady) overlay.classList.add('open');
+  });
   $('closeBtn').addEventListener('click',function(){
     overlay.classList.remove('open');
     if(!read){
