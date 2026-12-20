@@ -231,7 +231,6 @@
     trip.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  /* ---------- Pojawianie się elementów przy przewijaniu ---------- */
   var items = gift.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
