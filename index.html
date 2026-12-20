@@ -369,106 +369,98 @@
       <button class="btn" id="planBtn" type="button">Zobacz plan wyjazdu</button>
     </section>
 
-    <!-- Interaktywna mapa Budapesztu -->
+    <!-- Prezentacja wyjazdu -->
     <section class="trip" id="trip">
 
-      <header class="trip-head">
+      <header class="trip-hero reveal">
+        <p class="eyebrow">Weekend w</p>
         <h2>Budapeszt</h2>
         <p class="dates">14 – 17 stycznia 2027</p>
+        <div class="divider" aria-hidden="true"><b></b></div>
       </header>
 
-      <nav class="chips" id="chips" aria-label="Dzień wyjazdu">
-        <button type="button" class="chip on" data-day="0">Wszystko</button>
-        <button type="button" class="chip" data-day="1">Piątek</button>
-        <button type="button" class="chip" data-day="2">Sobota</button>
-        <button type="button" class="chip" data-day="3">Niedziela</button>
-      </nav>
+      <!-- Hotel -->
+      <article class="card hotel reveal">
+        <p class="label">Gdzie śpimy</p>
+        <h3>Hilton Budapest</h3>
+      </article>
 
-      <div class="map">
-        <div class="map-inner" id="mapInner">
-          <svg class="map-svg" viewBox="0 0 360 480" aria-hidden="true">
-            <defs>
-              <linearGradient id="mLand" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fffaf6"/><stop offset="1" stop-color="#fdeee9"/>
-              </linearGradient>
-              <clipPath id="mClip"><rect width="360" height="480" rx="24"/></clipPath>
-              <path id="rv" d="M200 -10 C206 80 196 150 192 205 S176 300 182 360 S204 440 214 490"/>
-            </defs>
+      <!-- Co nas czeka -->
+      <h3 class="section-title reveal">Co nas czeka</h3>
+      <div class="doing">
 
-            <g clip-path="url(#mClip)">
-              <rect width="360" height="480" fill="url(#mLand)"/>
+        <button type="button" class="tile reveal t-spa">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0M3 20c3-3 6 3 9 0s6 3 9 0"/></svg></span>
+          <b>Termy</b>
+        </button>
 
-              <!-- zieleń -->
-              <path d="M-10 170 Q40 150 100 175 Q150 190 168 240 Q150 292 90 302 Q30 312 -10 282Z" fill="#edf3e7"/>
-              <path d="M246 70 Q292 50 342 72 Q366 112 342 162 Q292 178 252 152 Q230 110 246 70Z" fill="#e1ecdc"/>
-              <path d="M118 372 Q150 346 176 372 Q180 412 152 428 Q116 416 118 372Z" fill="#e1ecdc"/>
-              <ellipse cx="298" cy="118" rx="20" ry="9" fill="#cfe2ec"/>
+        <button type="button" class="tile reveal t-ice">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19M12 2l-2.500 2.500M12 2l2.500 2.500M12 22l-2.500-2.500M12 22l2.500-2.500"/></svg></span>
+          <b>Lodowisko</b>
+        </button>
 
-              <!-- ulice -->
-              <g fill="none" stroke="#f3d6df" stroke-linecap="round">
-                <path d="M210 130 A108 142 0 0 1 218 398" stroke-width="6"/>
-                <path d="M238 232 L284 142" stroke-width="5"/>
-                <g stroke-width="2.4" opacity=".9">
-                  <path d="M226 262 L346 246"/><path d="M224 276 L336 336"/><path d="M216 300 L304 424"/>
-                  <path d="M232 200 L350 196"/><path d="M60 230 Q100 220 150 236"/><path d="M40 270 Q90 280 150 262"/>
-                </g>
-              </g>
+        <button type="button" class="tile reveal t-boat">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2 5h14l2-5H3zM12 3v9M12 4l6 7h-6"/></svg></span>
+          <b>Rejs po Dunaju</b>
+        </button>
 
-              <!-- Dunaj -->
-              <use href="#rv" fill="none" stroke="#c9deea" stroke-width="50" stroke-linecap="round"/>
-              <use href="#rv" fill="none" stroke="#d9e8f0" stroke-width="40" stroke-linecap="round"/>
-              <g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".7">
-                <path d="M184 130 q6 -4 12 0 t12 0"/><path d="M176 232 q6 -4 12 0 t12 0"/>
-                <path d="M170 318 q6 -4 12 0 t12 0"/><path d="M186 410 q6 -4 12 0 t12 0"/>
-              </g>
-              <text class="map-water"><textPath href="#rv" startOffset="62%">D U N A J</textPath></text>
+        <button type="button" class="tile reveal t-food">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg></span>
+          <b>Dobre jedzenie</b>
+        </button>
 
-              <!-- Wyspa Małgorzaty -->
-              <ellipse cx="203" cy="62" rx="9" ry="34" fill="#e1ecdc" stroke="#cfe0c9" transform="rotate(3 203 62)"/>
-
-              <!-- mosty -->
-              <g stroke="#c79a63" stroke-linecap="round">
-                <line x1="160" y1="262" x2="214" y2="262" stroke-width="4"/>
-                <line x1="158" y1="302" x2="206" y2="302" stroke-width="3"/>
-                <line x1="158" y1="352" x2="208" y2="352" stroke-width="3"/>
-                <line x1="176" y1="104" x2="224" y2="104" stroke-width="3"/>
-              </g>
-              <g fill="#c79a63"><rect x="168" y="255" width="3" height="14"/><rect x="203" y="255" width="3" height="14"/></g>
-
-              <text class="map-side" x="30" y="352">Buda</text>
-              <text class="map-side" x="262" y="352">Pest</text>
-
-              <path id="route" class="route" d="" fill="none"/>
-            </g>
-            <rect width="360" height="480" rx="24" fill="none" stroke="#b98a5e" stroke-opacity=".45"/>
-          </svg>
-
-          <div class="pins" id="pins"></div>
-        </div>
       </div>
 
-      <article class="place" id="place" aria-live="polite">
-        <div class="photo" id="photo">
-          <img id="photoImg" alt="" decoding="async">
-          <div class="ph-fallback" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M8 11h2M14 11h2"/></svg>
-          </div>
-          <button class="info" id="infoBtn" type="button" aria-label="Źródła zdjęć">i</button>
-        </div>
-        <div class="place-bar">
-          <button class="arrow" id="prevBtn" type="button" aria-label="Poprzednie miejsce"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <div class="place-name">
-            <b id="placeName">Hilton Budapest</b>
-            <small id="placeCount">1 / 8</small>
-          </div>
-          <button class="arrow" id="nextBtn" type="button" aria-label="Następne miejsce"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <!-- Plan wyjazdu -->
+      <h3 class="section-title reveal">Plan wyjazdu</h3>
+      <div class="timeline">
+
+        <div class="day reveal">
+          <div class="day-head"><b>Czwartek</b><span>14 stycznia</span></div>
+          <ul>
+            <li>FlixBus do Berlina</li>
+            <li>Noc w hotelu na lotnisku</li>
+          </ul>
         </div>
 
-        <div class="credits" id="credits" hidden>
-          <p>Zdjęcia: Wikimedia Commons. Autor i licencja są na stronie każdego pliku.</p>
-          <ul id="creditList"></ul>
+        <div class="day reveal">
+          <div class="day-head"><b>Piątek</b><span>15 stycznia</span></div>
+          <ul>
+            <li>Przylot do Budapesztu</li>
+            <li>Dojazd do hotelu</li>
+            <li>Zwiedzanie</li>
+            <li>Obiad</li>
+            <li>Rejs po Dunaju</li>
+            <li>Kolacja</li>
+          </ul>
         </div>
-      </article>
+
+        <div class="day reveal">
+          <div class="day-head"><b>Sobota</b><span>16 stycznia</span></div>
+          <ul>
+            <li>Śniadanie w hotelu</li>
+            <li>Termy</li>
+            <li>Zwiedzanie</li>
+            <li>Obiad</li>
+            <li>Lodowisko</li>
+            <li>Kolacja</li>
+          </ul>
+        </div>
+
+        <div class="day reveal">
+          <div class="day-head"><b>Niedziela</b><span>17 stycznia</span></div>
+          <ul>
+            <li>Śniadanie w hotelu</li>
+            <li>Lot powrotny</li>
+            <li>FlixBus do Szczecina</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <footer class="trip-end reveal">
+        <div class="divider" aria-hidden="true"><b></b></div>
+      </footer>
 
     </section>
   </div>
