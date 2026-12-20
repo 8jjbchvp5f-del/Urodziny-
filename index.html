@@ -369,6 +369,43 @@ body.dark .title small{color:#ffd9e4}
 .atext p{overflow-wrap:anywhere}
 .stk23{top:69%!important}.paw{top:76%!important}.fls{top:64%!important}
 .acount{text-align:center;color:#fff;font-size:.7rem;letter-spacing:.25em;margin-top:14px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+
+#tk{display:none}
+.giftcard{width:min(96vw,400px);overflow:visible}
+.gbox{position:relative;width:min(90vw,350px);height:310px;margin:0 auto}
+.gb-back{position:absolute;left:0;right:0;top:40px;bottom:0;border-radius:14px;background:linear-gradient(#b34d78,#8a2f55);box-shadow:0 26px 50px rgba(50,10,30,.55),inset 0 12px 24px rgba(0,0,0,.35)}
+.tissue{position:absolute;border-radius:40% 60% 50% 50%;background:linear-gradient(135deg,#fff6f9,#fbd2e0);filter:blur(.3px);opacity:.95}
+.tissue.t1{left:6%;top:52px;width:44%;height:90px;rotate:-8deg}
+.tissue.t2{right:6%;top:56px;width:46%;height:90px;rotate:9deg}
+.gi{position:absolute;cursor:pointer;text-align:center;box-shadow:0 10px 22px rgba(40,5,25,.45);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.gv{left:5%;top:26px;width:52%;height:168px;rotate:-6deg;border-radius:10px;padding:14px 8px;background:linear-gradient(145deg,#fffdf7,#fde6ee);border:2px solid #d9b06c;animation:bobi 3s ease-in-out infinite}
+.gv .gs{display:block;font-family:var(--script);font-size:2rem;color:var(--deep);line-height:1}
+.gv b{display:block;font-family:var(--serif);font-size:2.2rem;color:#a8456b;margin-top:6px}
+.gv i{display:block;font-style:normal;font-family:var(--serif);letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;font-size:.62rem;color:var(--gold);margin-top:8px}
+.gt{right:5%;top:46px;width:44%;height:128px;rotate:7deg;border-radius:10px;padding:12px 8px;background:#fffdfa;border-left:8px solid #e8a9bf;animation:bobi 3s -1.4s ease-in-out infinite}
+.gt .ga{display:block;font-size:.5rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.gt .gr{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:var(--gold)}
+.gt .gr b{font-family:var(--serif);font-size:1.5rem;color:var(--deep)}
+.gt .gr svg{width:18px;height:18px}
+.gt .gl{display:block;margin-top:14px;font-family:var(--script);font-size:1.6rem;color:var(--deep)}
+.gt.locked{filter:grayscale(.6) brightness(.85);animation:none}
+@keyframes bobi{50%{translate:0 -5px}}
+.gb-front{position:absolute;left:-6px;right:-6px;bottom:-8px;height:104px;border-radius:6px 6px 14px 14px;background:linear-gradient(#fcc9da,#e8799f);box-shadow:0 -6px 16px rgba(0,0,0,.3),0 14px 24px rgba(0,0,0,.35);pointer-events:none}
+.gb-front i{position:absolute;left:50%;top:0;bottom:0;width:26px;margin-left:-13px;background:linear-gradient(90deg,#b98a47,#fbeab9,#d9b06c,#a97c3b)}
+.ghint{text-align:center;color:#fff;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-top:26px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ghint.shk{animation:shk .5s}
+.vz{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(80,25,50,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:6}
+.vz.on{opacity:1;pointer-events:auto}
+.vcard{width:min(84vw,330px);padding:26px 20px 20px;text-align:center;background:linear-gradient(145deg,#fffdf7,#fde6ee);border:3px double #c9a06b;border-radius:18px;box-shadow:0 26px 60px rgba(40,5,25,.6);transform:scale(.7) rotate(-4deg);transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.vz.on .vcard{transform:rotate(-1.5deg)}
+.vc-top{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.vc-title{font-family:var(--script);font-size:3.2rem;color:var(--deep);line-height:1.1;margin-top:6px}
+.vc-amt{font-family:var(--serif);font-weight:700;font-size:3.6rem;color:#a8456b;line-height:1;margin-top:4px}
+.vc-shop{font-family:var(--serif);letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;font-size:1rem;color:var(--ink);margin-top:12px}
+.vc-line{height:1px;background:linear-gradient(90deg,transparent,#c9a06b,transparent);margin:16px 0 12px}
+.vc-for{font-family:var(--hand);font-weight:700;font-size:1.5rem;color:#6b3a52}
+.vc-note{font-size:.88rem;line-height:1.5;color:#7a4a60;margin-top:8px}
+.vc-sign{font-family:var(--script);font-size:2rem;color:var(--deep);margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -827,7 +864,7 @@ body.dark .title small{color:#ffd9e4}
 <polygon points="250,240 262,232 262,264 250,272" fill="url(#bxS)"/>
 <rect x="216" y="240" width="10" height="32" fill="url(#goldV)"/><polygon points="250,266 262,258 262,264 250,272" fill="#7a2447" opacity=".25"/>
 <rect x="192" y="240" width="58" height="32" fill="url(#vol)" opacity=".35"/>
-<g id="lock"><rect x="212" y="253" width="18" height="14" rx="3" fill="url(#gold)" stroke="#a97c3b" stroke-width=".8"/><path d="M215 253v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#c9a06b" stroke-width="2.6"/><circle cx="221" cy="259.5" r="2" fill="#6e2c4a"/></g>
+<g id="lock"><rect x="212" y="253" width="18" height="14" rx="3" fill="url(#gold)" stroke="#a97c3b" stroke-width=".8"/><path d="M215 253v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#c9a06b" stroke-width="2.6"/><circle cx="221" cy="259.5" r="2" fill="#6e2c4a"/></g><rect x="184" y="206" width="86" height="72" fill="transparent"/>
 <g id="lid"><polygon points="186,226 256,226 268,217 198,217" fill="url(#bxT)"/><rect x="186" y="226" width="70" height="16" fill="url(#bxF)"/><polygon points="256,226 268,217 268,233 256,242" fill="url(#bxS)"/><rect x="216" y="226" width="10" height="16" fill="url(#goldV)"/><polygon points="216,226 226,226 238,217 228,217" fill="url(#gold)"/><rect x="186" y="226" width="70" height="16" fill="url(#vol)" opacity=".3"/></g>
 <g id="bow"><path d="M222 217C206 198 188 210 202 221 211 225 220 221 222 217Z" fill="url(#gold)" stroke="#a97c3b" stroke-width=".8"/><path d="M222 217C238 198 256 210 242 221 233 225 224 221 222 217Z" fill="url(#gold)" stroke="#a97c3b" stroke-width=".8"/><path d="M210 211C206 214 206 218 210 219M234 211C238 214 238 218 234 219" fill="none" stroke="#fff8d6" stroke-width="1.2" stroke-linecap="round"/><path d="M220 220L212 236M224 220L232 236" stroke="#d9b06c" stroke-width="4" stroke-linecap="round"/><rect x="216" y="212" width="12" height="10" rx="4" fill="url(#gold)" stroke="#a97c3b" stroke-width=".8"/></g>
 </g>
@@ -937,6 +974,31 @@ body.dark .title small{color:#ffd9e4}
   <div class="abook" id="abook"><div class="pg l" id="pgL"></div><div class="pg r" id="pgR"></div><div class="spine"></div></div>
   <div class="acount" id="aCount"></div>
   <div class="back" style="color:#fff">Dotknij strony, żeby przewrócić · tło, żeby wrócić</div>
+</div></div>
+
+<div class="modal keep" id="m-gift"><div class="mbk"></div><div class="mcard giftcard">
+  <button class="mx" type="button" aria-label="Zamknij">×</button>
+  <div class="gbox">
+    <div class="gb-back"></div>
+    <div class="tissue t1"></div><div class="tissue t2"></div>
+    <button class="gi gv" id="giV" type="button"><span class="gs">Voucher</span><b>200 zł</b><i>Intimissimi</i></button>
+    <button class="gi gt locked" id="giT" type="button"><span class="ga">Weekend Pass</span><span class="gr"><b>BER</b><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><b>BUD</b></span><span class="gl">Bilet</span></button>
+    <div class="gb-front"><i></i></div>
+  </div>
+  <div class="ghint" id="gHint">Zacznij od vouchera</div>
+  <div class="vz" id="vz">
+    <div class="vcard">
+      <div class="vc-top">Prezent urodzinowy</div>
+      <div class="vc-title">Voucher</div>
+      <div class="vc-amt">200 zł</div>
+      <div class="vc-shop">Intimissimi</div>
+      <div class="vc-line"></div>
+      <div class="vc-for">Dla Wiktorii</div>
+      <p class="vc-note">Potwierdzenie voucheru dotrze na Twojego maila w dniu Twoich urodzin.</p>
+      <div class="vc-sign">Dominik</div>
+    </div>
+    <div class="back" style="color:#fff">Dotknij, żeby wrócić</div>
+  </div>
 </div></div>
 
 <div class="modal" id="m-ticket"><div class="mbk"></div><div class="mcard">
@@ -1117,17 +1179,39 @@ body.dark .title small{color:#ffd9e4}
   });
 
   /* ---------- prezent ---------- */
+  var vSeen=false, flowDone=false, giftBusy=false;
   $('gift').addEventListener('click',function(){
     var g=$('gift');
     if(!read){
       g.classList.remove('shake'); void g.getBoundingClientRect(); g.classList.add('shake');
       hint.style.opacity=1; return;
     }
-    if(opened) return; opened=true;
-    g.classList.add('opening'); hint.style.opacity=0;
-    setTimeout(function(){$('flash').classList.add('on')},1700);
-    setTimeout(function(){$('ticketScreen').classList.add('on'); tableSvg.classList.add('gift-done')},2200);
-    setTimeout(function(){$('flash').classList.remove('on')},2500);
+    if(giftBusy) return;
+    if(!opened){
+      opened=true; giftBusy=true;
+      g.classList.add('opening'); hint.style.opacity=0;
+      setTimeout(function(){ giftBusy=false; openModal('m-gift') },1700);
+      return;
+    }
+    openModal('m-gift');
+  });
+  $('giV').addEventListener('click',function(e){
+    e.stopPropagation(); $('vz').classList.add('on');
+  });
+  $('vz').addEventListener('click',function(e){
+    e.stopPropagation(); $('vz').classList.remove('on');
+    if(!vSeen){ vSeen=true; $('giT').classList.remove('locked'); $('gHint').textContent='Teraz zajrzyj do biletu'; }
+  });
+  $('giT').addEventListener('click',function(e){
+    e.stopPropagation();
+    if(!vSeen){ var h=$('gHint'); h.classList.remove('shk'); void h.offsetWidth; h.classList.add('shk'); return }
+    closeM();
+    if(!flowDone){
+      flowDone=true;
+      $('flash').classList.add('on');
+      setTimeout(function(){ $('ticketScreen').classList.add('on') },600);
+      setTimeout(function(){ $('flash').classList.remove('on') },900);
+    } else { openModal('m-ticket') }
   });
 
   /* ---------- zdjęcia: próbuje różne rozszerzenia ---------- */
@@ -1185,7 +1269,7 @@ body.dark .title small{color:#ffd9e4}
         if(k<1) requestAnimationFrame(step);
         else { $('wallDeco').removeAttribute('filter'); room.classList.add('unlocked'); }
       })(t0);
-      hint.textContent='Dotknij tablicy, półki albo polaroidów'; hint.style.opacity=1;
+      hint.textContent='Dotknij tablicy, półki, polaroidów albo prezentu'; hint.style.opacity=1;
     },900);
   }
   board.querySelectorAll('[data-open]').forEach(function(b){
