@@ -1070,20 +1070,28 @@ body.dark .title small{color:#ffd9e4}
       setTimeout(function(){ if(!done) skipBtn.classList.add('show') },20000);
     },3500);
   }
-  function playSong(){
-    var fin=false;
-    function end(){ if(fin) return; fin=true; afterSong() }
-    song.addEventListener('ended',end);
-    setTimeout(end,15500);
-    try{ var pr=song.play(); if(pr&&pr.catch) pr.catch(function(){ setTimeout(end,800) }); }catch(e){ setTimeout(end,800) }
-  }
-  readyBtn.addEventListener('click',function(){
-    if(started) return; started=true;
-    try{ var u=song.play(); if(u&&u.then) u.then(function(){song.pause(); song.currentTime=0}).catch(function(){}); }catch(e){}
+  var songDone=false;
+  function onSongEnd(){ if(songDone) return; songDone=true; afterSong() }
+  song.addEventListener('ended',onSongEnd);
+  function goCake(){
+    started=true;
     readyBtn.style.opacity=0; readyBtn.style.pointerEvents='none';
     introTxt.textContent='Czas na tort'; introTxt.classList.add('big');
-    setTimeout(function(){stage.classList.remove('intro'); wishEl.classList.remove('on')},2000);
-    setTimeout(function(){cakeScene.classList.remove('pre'); playSong()},3200);
+    setTimeout(function(){stage.classList.remove('intro'); wishEl.classList.remove('on')},1700);
+    setTimeout(function(){cakeScene.classList.remove('pre')},2000);
+    setTimeout(onSongEnd,15500);
+  }
+  readyBtn.addEventListener('click',function(){
+    if(started) return;
+    try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+    var pr;
+    try{ pr=song.play(); }catch(e){ goCake(); setTimeout(onSongEnd,800); return }
+    if(pr&&pr.then){
+      pr.then(function(){ goCake() }).catch(function(err){
+        if(err&&err.name==='NotAllowedError'){ readyBtn.textContent='Włącz muzykę' }
+        else { goCake(); setTimeout(onSongEnd,800) }
+      });
+    } else goCake();
   });
 
   /* ---------- list ---------- */
