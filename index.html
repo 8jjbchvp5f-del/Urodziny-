@@ -1118,12 +1118,18 @@ body.dark .title small{color:#ffd9e4}
   var ctx, an, buf, stream, running=false, frames=0, baseSum=0, base=0, above=0, last=0;
 
   function setLabel(t){blowLabel.textContent=t}
+  var micTimer=null;
   function startMic(){
     if(running||done) return;
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setLabel('Mikrofon niedostępny');return}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setLabel('Mikrofon niedostępny'); skipBtn.classList.add('show'); return}
+    try{ if(navigator.audioSession) navigator.audioSession.type='play-and-record'; }catch(e){}
     setLabel('Pozwól na mikrofon…');
+    clearTimeout(micTimer);
+    micTimer=setTimeout(function(){ if(!running&&!done){ setLabel('Dotknij tutaj i włącz mikrofon'); blowBtn.classList.add('live') } },2500);
     navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
     .then(function(s){
+      clearTimeout(micTimer);
+      if(running){ s.getTracks().forEach(function(t){t.stop()}); return }
       stream=s; running=true;
       ctx=new (window.AudioContext||window.webkitAudioContext)();
       if(ctx.resume) ctx.resume();
@@ -1131,7 +1137,7 @@ body.dark .title small{color:#ffd9e4}
       ctx.createMediaStreamSource(s).connect(an);
       setLabel('Dmuchnij w telefon…'); blowBtn.classList.add('live');
       last=performance.now(); requestAnimationFrame(loop);
-    }).catch(function(){setLabel('Włącz mikrofon i dmuchnij'); skipBtn.classList.add('show')});
+    }).catch(function(){ clearTimeout(micTimer); setLabel('Włącz mikrofon i dotknij tutaj'); blowBtn.classList.add('live'); skipBtn.classList.add('show') });
   }
   function loop(now){
     if(done) return;
@@ -1194,6 +1200,7 @@ body.dark .title small{color:#ffd9e4}
     if(started) return;
     try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
     var pr;
+    setTimeout(function(){ if(!started){ goCake(); setTimeout(onSongEnd,800) } },3000);
     try{ pr=song.play(); }catch(e){ goCake(); setTimeout(onSongEnd,800); return }
     if(pr&&pr.then){
       pr.then(function(){ goCake() }).catch(function(err){
